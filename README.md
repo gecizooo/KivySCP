@@ -1,0 +1,104 @@
+# SCP // ENTITÁSARCHÍVUM — Kivy terminál
+
+Túltervezett, „containment terminal” hangulatú Kivy-asztalapplikáció a
+`../scp-entitas-archivum` archívumhoz. A dizájn szándékosan sűrű:
+monospace címkék, osztályozósávok, sarokjelölők, radar, barcode,
+műszaki rácsvonalak, élő rendszernapló, 29 148 bejegyzés.
+
+## Mit tud?
+
+- **Főarchívum és minden szekció** – SCP (3 000), SCP-7K (4 000), SCP-DEVIL
+  (5 300), SCP-ITEM (10 000), SCP-SHADOW (2 200, ebből 1 300 Nightmare),
+  SCP-GU (865), SCP-JJK (1 000 entitás + 100 átoktechnika), SCP-PC (400), MTF, GATES,
+  ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
+  Interdimidri és a dimenziós SCP-k.
+- **Keresés és szűrés** – azonnali szöveges keresés, osztálychipek,
+  `class:keter`, `series:II`, `id:001` típusú keresőtokenek.
+- **Dossziénézet** – magyar/angol dokumentumnyelv-váltás, metaadat-rács,
+  szekciókra bontott tartalom, kapcsolódó dokumentumok, barcode,
+  ellenőrzőösszeg, olvasási idő.
+- **Redakciós mód** – a telephely, engedély, checksum és dátum maszkolása.
+- **Élő műszerfal** – szektorradar, oszcilloszkóp, rendszernapló,
+  véletlen dosszié, előző/következő, HTML-megnyitás böngészőben.
+- **Rendszerdiagnosztika** – szekciókihasználtság, állapotkártyák,
+  nagy radar, napló.
+
+## Indítás
+
+A projekt saját virtuális környezete a `.venv`:
+
+```bash
+cd /home/mart/scp-kivy
+./run.sh
+```
+
+vagy közvetlenül:
+
+```bash
+.venv/bin/python app.py
+```
+
+A `.venv` `--system-site-packages` módban készült, így a gépen már meglévő
+Kivy 2.3.1-et használja. Teljesen izolált venvhez (ha van szabad hely):
+
+```bash
+rm -rf .venv
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+## Adatok
+
+Az app alapból a szomszédos archívumot olvassa:
+
+```text
+../scp-entitas-archivum/data/*.json
+```
+
+Másik adatmappa:
+
+```bash
+SCP_ARCHIVE_DATA=/út/az/adatokhoz ./run.sh
+```
+
+Ha az adatok nem találhatók, az app néhány beépített mintával is elindul.
+
+## Gyorsbillentyűk
+
+| Billentyű | Művelet |
+| --- | --- |
+| `Ctrl+F` | Keresőmező fókuszálása |
+| `Ctrl+R` | Véletlen dosszié |
+| `Ctrl+L` | Dokumentum nyelve HU/EN |
+| `Ctrl+D` | Redakció be/ki |
+| `Esc` | Vissza az archívumba |
+| `F1` | Súgó |
+| `/` | Keresés (archívumban) |
+| `Enter` | Keresés azonnali futtatása |
+
+## Fejlesztői kapcsolók
+
+A képernyőképek készítéséhez:
+
+```bash
+.venv/bin/python app.py --section ITEM --screenshot /tmp/scp.png
+.venv/bin/python app.py --detail SCP-001 --no-access --shot-delay 4.5 --screenshot /tmp/scp_detail.png
+.venv/bin/python app.py --detail SCP-001 --english --redact --screenshot /tmp/scp_en.png
+.venv/bin/python app.py --screen system --screenshot /tmp/scp_system.png
+.venv/bin/python app.py --detail SCP-001 --bottom --screenshot /tmp/scp_bottom.png
+```
+
+- `--no-access`: kihagyja a dossziényitási animációt.
+- `--shot-delay`: képkészítés késleltetése másodpercben.
+- `--bottom`: a nézet aljára görgetés a kép előtt.
+
+## Fájlok
+
+- `app.py` – alkalmazás, fejléc, lábléc, navigáció, overlay-ek.
+- `screens.py` – archívum, dosszié, rendszerdiagnosztika, oldalsávok.
+- `widgets.py` – panelek, gombok, radar, oszcilloszkóp, barcode, ticker.
+- `data.py` – JSON-betöltés, normalizálás, származtatott metaadatok.
+- `theme.py` – színek, fontok, metrikák.
+- `assets/icon.png` – ablakikon.
+
+Fan-made projekt; nem hivatalos SCP Foundation-kiadvány.
