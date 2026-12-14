@@ -3,14 +3,14 @@
 Túltervezett, „containment terminal” hangulatú Kivy-asztalapplikáció a
 `../scp-entitas-archivum` archívumhoz. A dizájn szándékosan sűrű:
 monospace címkék, osztályozósávok, sarokjelölők, radar, barcode,
-műszaki rácsvonalak, élő rendszernapló, 29 698 bejegyzés.
+műszaki rácsvonalak, élő rendszernapló, 29 798 bejegyzés.
 
 ## Mit tud?
 
 - **Főarchívum és minden szekció** – SCP (3 000), SCP-7K (4 000), SCP-DEVIL
   (5 300), SCP-ITEM (10 000), SCP-SHADOW (2 200, ebből 1 300 Nightmare),
-  SCP-GU (865), SCP-JJK (1 500 entitás + 100 átoktechnika), SCP-PC (400), MTF (150), GATES,
-  ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
+  SCP-GU (865), SCP-JJK (1 500 entitás + 100 átoktechnika), SCP-RELIC (100),
+  SCP-PC (400), MTF (150), GATES, ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
   Interdimidri és a dimenziós SCP-k.
 - **Keresés és szűrés** – azonnali szöveges keresés, osztálychipek,
   `class:keter`, `series:II`, `id:001` típusú keresőtokenek.

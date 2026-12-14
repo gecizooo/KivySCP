@@ -446,6 +446,7 @@ class ScpTerminalApp(App):
         prefix_map = {
             "SCP-JJK-T-": "JJKTECH",
             "SCP-JJK-": "JJK",
+            "SCP-RELIC-": "RELIC",
             "SCP-DEVIL-": "DEVIL",
             "SCP-PC-": "PC",
             "SCP-ITEM-": "ITEM",

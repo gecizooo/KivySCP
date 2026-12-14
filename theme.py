@@ -62,6 +62,13 @@ CLASS_COLORS = {
     "GRADE 2": GOLD,
     "GRADE 1": RED_BRIGHT,
     "SPECIAL GRADE": VIOLET,
+    "COMMON": INK_SOFT,
+    "UNCOMMON": GREEN,
+    "LEGENDARY": AMBER,
+    "BOSS": RED_BRIGHT,
+    "LUNAR": BLUE,
+    "VOID": VIOLET,
+    "EQUIPMENT": "#e08b4a",
     "KÖTET": GOLD,
     "TANÁCS": BLUE,
     "SZINT": VIOLET,
@@ -83,6 +90,13 @@ CLASS_RANK = {
     "GRADE 2": 3,
     "GRADE 1": 4,
     "SPECIAL GRADE": 5,
+    "COMMON": 1,
+    "UNCOMMON": 2,
+    "LEGENDARY": 4,
+    "BOSS": 5,
+    "LUNAR": 4,
+    "VOID": 4,
+    "EQUIPMENT": 3,
 }
 
 # --------------------------------------------------------------------------- #
