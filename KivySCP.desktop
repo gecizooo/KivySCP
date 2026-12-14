@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=KivySCP
+Comment=SCP Entitásarchívum – Kivy terminál
+Exec=/home/mart/scp-kivy/run.sh
+Path=/home/mart/scp-kivy
+Icon=/home/mart/scp-kivy/assets/icon.png
+Terminal=false
+Categories=Utility;Education;

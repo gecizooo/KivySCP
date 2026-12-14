@@ -25,27 +25,26 @@ műszaki rácsvonalak, élő rendszernapló, 29 648 bejegyzés.
 
 ## Indítás
 
-A projekt saját virtuális környezete a `.venv`:
+A legegyszerűbb indítás:
 
 ```bash
 cd /home/mart/scp-kivy
 ./run.sh
 ```
 
-vagy közvetlenül:
-
-```bash
-.venv/bin/python app.py
-```
-
-A `.venv` `--system-site-packages` módban készült, így a gépen már meglévő
-Kivy 2.3.1-et használja. Teljesen izolált venvhez (ha van szabad hely):
+A `run.sh` szükség esetén létrehozza a `.venv` virtuális környezetet, és ha
+nincs benne Kivy, telepíti a `requirements.txt` alapján. A meglévő `.venv`
+`--system-site-packages` módban készült, így a gépen már meglévő Kivy 2.3.1-et
+használja. Teljesen izolált venvhez (ha van szabad hely):
 
 ```bash
 rm -rf .venv
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
+
+A projekt mappájában található `KivySCP.desktop` fájl használható asztali
+indítóként is (az `Exec` a helyi `/home/mart/scp-kivy/run.sh` útvonalra mutat).
 
 ## Adatok
 
