@@ -43,7 +43,7 @@ SECTIONS: tuple[Section, ...] = (
     Section("DIM", "DIM", "Interdim. SCP", "interdimensional.json", "scps", 100, "MAG", "dimension_scp"),
     Section("MTF", "MTF", "Mobilis csoportok", "mtf.json", "mtfs", 150, "KITERJESZTÉS", "mtf"),
     Section("DEVIL", "DEVIL", "SCP-DEVIL", "devils.json", "devils", 5300, "KITERJESZTÉS", "entity"),
-    Section("PC", "PC", "SCP-PC", "pcs.json", "pcs", 400, "KITERJESZTÉS", "entity"),
+    Section("PC", "PC", "SCP-PC", "pcs.json", "pcs", 500, "KITERJESZTÉS", "entity"),
     Section("ITEM", "ITEM", "SCP-ITEM", "items.json", "items", 10000, "KITERJESZTÉS", "entity"),
     Section("GATES", "GATES", "Kapuk", "gates.json", "gates", 100, "KITERJESZTÉS", "entity"),
     Section("ANOMALY", "ANOMALY", "Jelenségek", "anomalies.json", "anomalies", 100, "KITERJESZTÉS", "entity"),
