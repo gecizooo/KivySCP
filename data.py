@@ -50,6 +50,7 @@ SECTIONS: tuple[Section, ...] = (
     Section("GU", "GU", "SCP-GU", "gu.json", "gus", 865, "KITERJESZTÉS", "entity"),
     Section("JJK", "JJK", "Jujutsu Kaisen", "jjk.json", "jjk", 1500, "KITERJESZTÉS", "jjk"),
     Section("RELIC", "RELIC", "Relikviák", "relics.json", "relics", 100, "KITERJESZTÉS", "entity"),
+    Section("JP", "SCP-JP", "Japán ág", "jp.json", "jps", 100, "KITERJESZTÉS", "entity"),
     Section("JJKTECH", "JJK-T", "Átoktechnikák", "jjk.json", "techniques", 100, "KITERJESZTÉS", "technique"),
     Section("GHOUL", "GHOUL", "SCP-GHOUL", "ghouls.json", "ghouls", 100, "KITERJESZTÉS", "entity"),
     Section("SINS", "SINS", "SCP-SINS", "sins.json", "sins", 100, "KITERJESZTÉS", "entity"),

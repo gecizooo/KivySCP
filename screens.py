@@ -617,6 +617,9 @@ class DossierScreen(Screen):
         self.copy_button = TechButton(text="MÁSOLÁS", variant="quiet", width=dp(76), height=dp(30))
         self.copy_button.pos_hint = {"center_y": 0.5}
         self.copy_button.bind(on_release=lambda _b: App.get_running_app().copy_current())
+        self.inventory_button = TechButton(text="INVENTORY+", variant="outline", width=dp(94), height=dp(30))
+        self.inventory_button.pos_hint = {"center_y": 0.5}
+        self.inventory_button.bind(on_release=lambda _b: App.get_running_app().add_current_to_inventory())
         self.html_button = TechButton(text="HTML", variant="quiet", width=dp(58), height=dp(30))
         self.html_button.pos_hint = {"center_y": 0.5}
         self.html_button.bind(on_release=lambda _b: App.get_running_app().open_html_current())
@@ -625,6 +628,7 @@ class DossierScreen(Screen):
         top.add_widget(Widget(size_hint_x=1))
         top.add_widget(self.lang_button)
         top.add_widget(self.redact_button)
+        top.add_widget(self.inventory_button)
         top.add_widget(self.copy_button)
         top.add_widget(self.html_button)
         self.root.add_widget(top)

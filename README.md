@@ -3,14 +3,14 @@
 Túltervezett, „containment terminal” hangulatú Kivy-asztalapplikáció a
 `../scp-entitas-archivum` archívumhoz. A dizájn szándékosan sűrű:
 monospace címkék, osztályozósávok, sarokjelölők, radar, barcode,
-műszaki rácsvonalak, élő rendszernapló, 29 898 bejegyzés.
+műszaki rácsvonalak, élő rendszernapló, 29 998 bejegyzés.
 
 ## Mit tud?
 
 - **Főarchívum és minden szekció** – SCP (3 000), SCP-7K (4 000), SCP-DEVIL
   (5 300), SCP-ITEM (10 000), SCP-SHADOW (2 200, ebből 1 300 Nightmare),
   SCP-GU (865), SCP-JJK (1 500 entitás + 100 átoktechnika), SCP-RELIC (100),
-  SCP-PC (500), MTF (150), GATES, ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
+  SCP-JP (100), SCP-PC (500), MTF (150), GATES, ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
   Interdimidri és a dimenziós SCP-k.
 - **Keresés és szűrés** – azonnali szöveges keresés, osztálychipek,
   `class:keter`, `series:II`, `id:001` típusú keresőtokenek.
@@ -18,6 +18,12 @@ műszaki rácsvonalak, élő rendszernapló, 29 898 bejegyzés.
   szekciókra bontott tartalom, kapcsolódó dokumentumok, barcode,
   ellenőrzőösszeg, olvasási idő.
 - **Redakciós mód** – a telephely, engedély, checksum és dátum maszkolása.
+- **Nagy Inventory és szettek** – külön **INVENTORY** képernyő 256 hellyel.
+  A katalógusból bármelyik szekció bármelyik bejegyzése betehető
+  (kereséssel és lapozással), a dossziékból az `INVENTORY+` gombbal is.
+  A saját szettek névvel menthetők, betölthetők és törölhetők; mellettük
+  néhány előre beállított szett is elérhető. Az inventory és a saját szettek
+  automatikusan mentődnek az `inventory_sets.json` fájlba.
 - **Élő műszerfal** – szektorradar, oszcilloszkóp, rendszernapló,
   véletlen dosszié, előző/következő, HTML-megnyitás böngészőben.
 - **Rendszerdiagnosztika** – szekciókihasználtság, állapotkártyák,
@@ -62,6 +68,18 @@ SCP_ARCHIVE_DATA=/út/az/adatokhoz ./run.sh
 
 Ha az adatok nem találhatók, az app néhány beépített mintával is elindul.
 
+Az inventory és a saját szettek mentési helye alapból:
+
+```text
+inventory_sets.json
+```
+
+Másik mentési fájl:
+
+```bash
+SCP_INVENTORY_FILE=/út/inventory_sets.json ./run.sh
+```
+
 ## Gyorsbillentyűk
 
 | Billentyű | Művelet |
@@ -70,6 +88,7 @@ Ha az adatok nem találhatók, az app néhány beépített mintával is elindul.
 | `Ctrl+R` | Véletlen dosszié |
 | `Ctrl+L` | Dokumentum nyelve HU/EN |
 | `Ctrl+D` | Redakció be/ki |
+| `Ctrl+I` | Inventory képernyő megnyitása |
 | `Esc` | Vissza az archívumba |
 | `F1` | Súgó |
 | `/` | Keresés (archívumban) |
@@ -97,7 +116,9 @@ A képernyőképek készítéséhez:
 - `screens.py` – archívum, dosszié, rendszerdiagnosztika, oldalsávok.
 - `widgets.py` – panelek, gombok, radar, oszcilloszkóp, barcode, ticker.
 - `data.py` – JSON-betöltés, normalizálás, származtatott metaadatok.
+- `inventory.py` – nagy inventory, katalógus, saját és előre beállított szettek.
 - `theme.py` – színek, fontok, metrikák.
+- `inventory_sets.json` – a helyi inventory- és szettmentés (gitignore-olva).
 - `assets/icon.png` – ablakikon.
 
 Fan-made projekt; nem hivatalos SCP Foundation-kiadvány.

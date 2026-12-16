@@ -47,6 +47,7 @@ from screens import (
     RightRail,
     SystemScreen,
 )
+from inventory import InventoryScreen
 from widgets import (
     Divider,
     GridBackdrop,
@@ -130,13 +131,13 @@ class TerminalHeader(BoxLayout):
         nav = BoxLayout(
             orientation="horizontal",
             size_hint=(None, None),
-            size=(dp(334), dp(34)),
+            size=(dp(396), dp(34)),
             spacing=dp(4),
             pos_hint={"center_y": 0.5},
         )
         self.nav_buttons: dict[str, TechButton] = {}
-        for key, label in (("archive", "ARCHÍVUM"), ("dossier", "DOSSZIÉ"), ("system", "RENDSZER")):
-            button = TechButton(text=label, variant="nav", width=dp(107), height=dp(34))
+        for key, label in (("archive", "ARCHÍVUM"), ("dossier", "DOSSZIÉ"), ("inventory", "INVENTORY"), ("system", "RENDSZER")):
+            button = TechButton(text=label, variant="nav", width=dp(96), height=dp(34))
             button.bind(on_release=lambda _b, screen=key: app.navigate(screen))
             nav.add_widget(button)
             self.nav_buttons[key] = button
@@ -293,6 +294,7 @@ class ScpTerminalApp(App):
         self.archive = ArchiveScreen()
         self.dossier = DossierScreen()
         self.system = SystemScreen()
+        self.inventory = InventoryScreen()
         self.sm = self._build_screen_manager()
         body.add_widget(self.sm)
         self.right_rail = RightRail()
@@ -321,6 +323,8 @@ class ScpTerminalApp(App):
             Clock.schedule_once(lambda _dt: self.navigate("system"), 0.35)
         elif START_SCREEN == "dossier":
             Clock.schedule_once(lambda _dt: self.open_code("SCP-001"), 0.35)
+        elif START_SCREEN == "inventory":
+            Clock.schedule_once(lambda _dt: self.navigate("inventory"), 0.35)
 
         if SCREENSHOT_PATH:
             Clock.schedule_once(lambda _dt: self._save_screenshot(SCREENSHOT_PATH), SHOT_DELAY)
@@ -337,6 +341,7 @@ class ScpTerminalApp(App):
         sm.add_widget(self.archive)
         sm.add_widget(self.dossier)
         sm.add_widget(self.system)
+        sm.add_widget(self.inventory)
         sm.current = "archive"
         return sm
 
@@ -356,6 +361,8 @@ class ScpTerminalApp(App):
                 self.show_dossier()
             else:
                 self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+        elif screen == "inventory":
+            self.go_inventory()
         elif screen == "system":
             self.go_system()
 
@@ -376,6 +383,19 @@ class ScpTerminalApp(App):
         self.sm.transition.direction = "left"
         self.sm.current = "system"
         self._set_nav("system")
+
+    def go_inventory(self) -> None:
+        if self.sm.current != "inventory":
+            self.sm.transition.direction = "left"
+            self.sm.current = "inventory"
+        self._set_nav("inventory")
+        self.inventory.on_open()
+
+    def add_current_to_inventory(self) -> None:
+        if not self.current_entry:
+            self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+            return
+        self.inventory.add_entry(self.current_entry, 1, announce=True, persist=True)
 
     def select_section(self, key: str) -> None:
         if key not in SECTION_BY_KEY:
@@ -447,6 +467,7 @@ class ScpTerminalApp(App):
             "SCP-JJK-T-": "JJKTECH",
             "SCP-JJK-": "JJK",
             "SCP-RELIC-": "RELIC",
+            "SCP-JP-": "JP",
             "SCP-DEVIL-": "DEVIL",
             "SCP-PC-": "PC",
             "SCP-ITEM-": "ITEM",
@@ -716,6 +737,7 @@ class ScpTerminalApp(App):
             ("CTRL+R", "Véletlen dosszié megnyitása"),
             ("CTRL+L", "Dokumentum nyelve HU / EN"),
             ("CTRL+D", "Redakciós réteg be/ki"),
+            ("CTRL+I", "Inventory megnyitása"),
             ("ESC", "Vissza az archívumba"),
             ("F1", "Ez a súgó"),
             ("/", "Keresés (ha nem szövegmezőben vagy)"),
@@ -791,6 +813,9 @@ class ScpTerminalApp(App):
             return True
         if ctrl and char == "d":
             self.toggle_redaction()
+            return True
+        if ctrl and char == "i":
+            self.go_inventory()
             return True
         if key == 27:
             if self.sm.current != "archive":
