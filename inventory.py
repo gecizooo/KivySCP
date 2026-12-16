@@ -1,8 +1,8 @@
-"""Nagy inventory és szettkezelő képernyő a Kivy terminálhoz.
+"""Large inventory and loadout manager screen for the Kivy terminal.
 
-A katalógusból bármelyik szekció bármelyik bejegyzése betehető az
-inventoryba. A saját szettek névvel menthetők és visszatölthetők; az
-előre beállított szettek opcionális kiindulópontként szolgálnak.
+Any entry from any archive section can be added to the inventory from the
+catalog. Custom sets can be saved by name and loaded later; preset sets are
+available as optional starting points.
 """
 
 from __future__ import annotations
@@ -47,8 +47,8 @@ CAPACITY = 256
 
 PRESET_SETS: list[dict[str, Any]] = [
     {
-        "name": "Kezdő relikviák",
-        "description": "Nyolc alap SCP-RELIC-relikvia, köztük egy dupla példánnyal.",
+        "name": "Starter Relics",
+        "description": "Eight basic SCP-RELIC relics, including one duplicate.",
         "items": [
             {"section": "RELIC", "code": "SCP-RELIC-001", "count": 2},
             {"section": "RELIC", "code": "SCP-RELIC-011", "count": 1},
@@ -60,8 +60,8 @@ PRESET_SETS: list[dict[str, Any]] = [
         ],
     },
     {
-        "name": "Műholdas PC-szett",
-        "description": "Tizenkét műholdas és keringési hálózati SCP-PC-dosszié.",
+        "name": "Satellite PC Set",
+        "description": "Twelve satellite and orbital network SCP-PC dossiers.",
         "items": [
             {"section": "PC", "code": code, "count": 1}
             for code in (
@@ -72,8 +72,8 @@ PRESET_SETS: list[dict[str, Any]] = [
         ],
     },
     {
-        "name": "IT-túlélő csomag",
-        "description": "Jótékony tárgyak, alap relikviák és egy műholdas PC-dosszié.",
+        "name": "IT Survival Pack",
+        "description": "Beneficial items, basic relics and one satellite PC dossier.",
         "items": [
             {"section": "ITEM", "code": "SCP-ITEM-001", "count": 1},
             {"section": "ITEM", "code": "SCP-ITEM-002", "count": 1},
@@ -84,8 +84,8 @@ PRESET_SETS: list[dict[str, Any]] = [
         ],
     },
     {
-        "name": "Nagy kevert szett",
-        "description": "Vegyes válogatás a fő archívumból és több külön szekcióból.",
+        "name": "Big Mixed Set",
+        "description": "A mixed selection from the main archive and several separate sections.",
         "items": [
             {"section": "SCP", "code": "SCP-001", "count": 1},
             {"section": "RELIC", "code": "SCP-RELIC-002", "count": 1},
@@ -127,7 +127,7 @@ def _clean_refs(raw: Any) -> list[dict[str, Any]]:
 
 
 class InventoryStore:
-    """Az inventory és a saját szettek JSON-tárolója."""
+    """JSON storage for the inventory and custom sets."""
 
     def __init__(self, path: Path | None = None):
         env = os.environ.get("SCP_INVENTORY_FILE")
@@ -179,7 +179,7 @@ class InventoryStore:
 
 
 class InventoryCatalogRow(HoverMixin, ButtonBehavior, BoxLayout):
-    """Kattintható katalógussor: egy bejegyzés hozzáadása az inventoryhoz."""
+    """Clickable catalog row: add an entry to the inventory."""
 
     class_color = ColorProperty(t.hexc(t.MUTED))
 
@@ -254,7 +254,7 @@ def _panel_head(number: str, title: str, *, color: str = t.MUTED) -> BoxLayout:
 
 
 class InventoryScreen(Screen):
-    """Katalógus + nagy inventory + saját és előre beállított szettek."""
+    """Catalog + large inventory + custom and preset sets."""
 
     CAPACITY = CAPACITY
 
@@ -285,7 +285,7 @@ class InventoryScreen(Screen):
 
         header = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(58), spacing=dp(12))
         left = BoxLayout(orientation="vertical", spacing=dp(0), size_hint=(1, 1), pos_hint={"center_y": 0.5})
-        left.add_widget(make_label("LELTÁR // SZABAD ÖSSZEÁLLÍTÁS", size=7.3, color=t.RED_BRIGHT, bold=True, height=dp(13)))
+        left.add_widget(make_label("INVENTORY // FREE LOADOUT", size=7.3, color=t.RED_BRIGHT, bold=True, height=dp(13)))
         title_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(30), spacing=dp(9))
         title_row.add_widget(
             Label(
@@ -299,12 +299,12 @@ class InventoryScreen(Screen):
                 width=dp(190),
             )
         )
-        title_row.add_widget(make_label("BÁRMELYIK BEJEGYZÉS BETEHETŐ", size=7.4, color=t.FAINT, bold=True, size_hint_x=1, shorten=True))
+        title_row.add_widget(make_label("ANY ARCHIVE ENTRY CAN BE ADDED", size=7.4, color=t.FAINT, bold=True, size_hint_x=1, shorten=True))
         left.add_widget(title_row)
         header.add_widget(left)
         right = BoxLayout(orientation="vertical", spacing=dp(1), size_hint=(None, None), size=(dp(188), dp(40)), pos_hint={"center_y": 0.5})
         self.header_count = make_label("0 / 256 HELY", size=8.4, color=t.GOLD, bold=True, halign="right")
-        self.header_storage = make_label("AUTO-MENTÉS AKTÍV", size=6.2, color=t.GREEN, bold=True, halign="right")
+        self.header_storage = make_label("AUTOSAVE ACTIVE", size=6.2, color=t.GREEN, bold=True, halign="right")
         right.add_widget(self.header_count)
         right.add_widget(self.header_storage)
         header.add_widget(right)
@@ -318,7 +318,7 @@ class InventoryScreen(Screen):
         self.root.add_widget(self._build_sets_panel())
         self.root.add_widget(
             make_label(
-                "KATTINTS A KATALÓGUS SORÁRA: +1 HOZZÁADÁS   ·   A VÁLTOZÁSOK AUTOMATIKUSAN MENTŐDNEK   ·   CTRL+I INVENTORY",
+                "CLICK A CATALOG ROW: +1 ADD   ·   CHANGES ARE SAVED AUTOMATICALLY   ·   CTRL+I INVENTORY",
                 size=6.4,
                 color=t.FAINT,
                 height=dp(15),
@@ -330,7 +330,7 @@ class InventoryScreen(Screen):
         panel = TechPanel(size_hint_x=0.52, padding=(dp(9), dp(8)), spacing=dp(6))
         head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(20), spacing=dp(6))
         head.add_widget(make_label("01", size=8, color=t.RED_BRIGHT, bold=True, width=dp(18), size_hint_x=None))
-        head.add_widget(make_label("KATALÓGUS // BÁRMELYIK BEJEGYZÉS", size=8.2, color=t.MUTED, bold=True, size_hint_x=1, shorten=True))
+        head.add_widget(make_label("CATALOG // ANY ARCHIVE ENTRY", size=8.2, color=t.MUTED, bold=True, size_hint_x=1, shorten=True))
         self.catalog_meta = make_label("", size=7.0, color=t.GOLD, bold=True, halign="right", width=dp(112), size_hint_x=None, shorten=True)
         head.add_widget(self.catalog_meta)
         panel.add_widget(head)
@@ -362,21 +362,21 @@ class InventoryScreen(Screen):
         panel.add_widget(chips_scroll)
 
         search_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(36), spacing=dp(5))
-        self.search = SearchInput(size_hint_x=1, hint="KERESÉS — ID, NÉV, LEÍRÁS")
+        self.search = SearchInput(size_hint_x=1, hint="SEARCH — ID, NAME, DESCRIPTION")
         self.search.height = dp(36)
         self.search.text_input.bind(text=self._on_catalog_query)
         search_row.add_widget(self.search)
-        clear_btn = TechButton(text="TÖRLÉS", variant="quiet", width=dp(58), height=dp(36))
+        clear_btn = TechButton(text="CLEAR", variant="quiet", width=dp(58), height=dp(36))
         clear_btn.bind(on_release=lambda _b: self._clear_catalog_search())
         search_row.add_widget(clear_btn)
         panel.add_widget(search_row)
 
         head_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(20), padding=(dp(10), 0), spacing=dp(6))
         for text, width, align in (
-            ("KÓD", 102, "left"),
-            ("MEGNEVEZÉS", 0, "left"),
-            ("OSZTÁLY", 70, "left"),
-            ("SZAKTÁR", 48, "right"),
+            ("CODE", 102, "left"),
+            ("DESIGNATION", 0, "left"),
+            ("CLASS", 70, "left"),
+            ("ARCHIVE", 48, "right"),
             ("+", 16, "center"),
         ):
             label = make_label(text, size=6.6, color=t.FAINT, bold=True, halign=align)
@@ -406,10 +406,10 @@ class InventoryScreen(Screen):
         panel.add_widget(self.catalog_scroll)
 
         foot = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(18), spacing=dp(6))
-        self.catalog_count_label = make_label("TALÁLAT: 0 / 0", size=6.8, color=t.FAINT, bold=True)
+        self.catalog_count_label = make_label("RESULTS: 0 / 0", size=6.8, color=t.FAINT, bold=True)
         foot.add_widget(self.catalog_count_label)
         foot.add_widget(Widget(size_hint_x=1))
-        foot.add_widget(make_label("KATTINTS A SORRA: +1", size=6.4, color=t.RED_BRIGHT, bold=True, halign="right"))
+        foot.add_widget(make_label("CLICK A ROW: +1", size=6.4, color=t.RED_BRIGHT, bold=True, halign="right"))
         panel.add_widget(foot)
         return panel
 
@@ -417,10 +417,10 @@ class InventoryScreen(Screen):
         panel = TechPanel(size_hint_x=0.48, padding=(dp(9), dp(8)), spacing=dp(5), accent_color=t.hexc(t.RED))
         head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(22), spacing=dp(6))
         head.add_widget(make_label("02", size=8, color=t.RED_BRIGHT, bold=True, width=dp(18), size_hint_x=None))
-        head.add_widget(make_label("NAGY INVENTORY", size=8.2, color=t.INK, bold=True, size_hint_x=1, shorten=True))
+        head.add_widget(make_label("LARGE INVENTORY", size=8.2, color=t.INK, bold=True, size_hint_x=1, shorten=True))
         self.inv_count_label = make_label("0 / 256", size=7.2, color=t.GOLD, bold=True, halign="right", width=dp(66), size_hint_x=None)
         head.add_widget(self.inv_count_label)
-        clear_btn = TechButton(text="KIÜRÍTÉS", variant="quiet", width=dp(64), height=dp(22))
+        clear_btn = TechButton(text="CLEAR", variant="quiet", width=dp(64), height=dp(22))
         clear_btn.bind(on_release=lambda _b: self.clear_inventory())
         head.add_widget(clear_btn)
         panel.add_widget(head)
@@ -444,9 +444,9 @@ class InventoryScreen(Screen):
         panel.add_widget(self.inv_scroll)
 
         foot = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(18), spacing=dp(6))
-        self.inv_footer_label = make_label("AKTÍV SZETT: — · 0 DB", size=6.6, color=t.FAINT, bold=True, size_hint_x=1, shorten=True)
+        self.inv_footer_label = make_label("ACTIVE SET: — · 0 TYPES · 0 COPIES", size=6.6, color=t.FAINT, bold=True, size_hint_x=1, shorten=True)
         foot.add_widget(self.inv_footer_label)
-        foot.add_widget(make_label("AUTO-MENTÉS", size=6.2, color=t.GREEN, bold=True, halign="right", width=dp(68), size_hint_x=None))
+        foot.add_widget(make_label("AUTOSAVE", size=6.2, color=t.GREEN, bold=True, halign="right", width=dp(68), size_hint_x=None))
         panel.add_widget(foot)
         return panel
 
@@ -454,15 +454,15 @@ class InventoryScreen(Screen):
         panel = TechPanel(size_hint_y=None, height=dp(208), padding=(dp(9), dp(7)), spacing=dp(5), accent_color=t.hexc(t.GOLD))
         head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(19), spacing=dp(6))
         head.add_widget(make_label("03", size=8, color=t.RED_BRIGHT, bold=True, width=dp(18), size_hint_x=None))
-        head.add_widget(make_label("SZETTEK // SAJÁT ÉS ELŐRE BEÁLLÍTOTT", size=8.2, color=t.MUTED, bold=True, size_hint_x=1, shorten=True))
-        head.add_widget(make_label("A SAJÁT SZETTEK ELSŐBBSÉGET ÉLVEZNEK", size=6.3, color=t.GOLD, bold=True, halign="right", width=dp(216), size_hint_x=None, shorten=True))
+        head.add_widget(make_label("SETS // CUSTOM AND PRESET", size=8.2, color=t.MUTED, bold=True, size_hint_x=1, shorten=True))
+        head.add_widget(make_label("CUSTOM SETS TAKE PRIORITY", size=6.3, color=t.GOLD, bold=True, halign="right", width=dp(216), size_hint_x=None, shorten=True))
         panel.add_widget(head)
 
         save_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(28), spacing=dp(5))
-        save_row.add_widget(make_label("SZETT NEVE", size=6.8, color=t.FAINT, bold=True, width=dp(66), size_hint_x=None))
+        save_row.add_widget(make_label("SET NAME", size=6.8, color=t.FAINT, bold=True, width=dp(66), size_hint_x=None))
         self.set_name = TextInput(
             text="",
-            hint_text="pl. Kedvenc relic szett",
+            hint_text="e.g. Favorite relic set",
             multiline=False,
             write_tab=False,
             background_normal="",
@@ -482,10 +482,10 @@ class InventoryScreen(Screen):
         )
         self.set_name.bind(on_text_validate=lambda *_args: self.save_custom_set())
         save_row.add_widget(self.set_name)
-        save_btn = TechButton(text="SZETT MENTÉSE", variant="primary", width=dp(124), height=dp(28))
+        save_btn = TechButton(text="SAVE SET", variant="primary", width=dp(124), height=dp(28))
         save_btn.bind(on_release=lambda _b: self.save_custom_set())
         save_row.add_widget(save_btn)
-        clear_btn = TechButton(text="INVENTORY KIÜRÍTÉSE", variant="quiet", width=dp(146), height=dp(28))
+        clear_btn = TechButton(text="CLEAR INVENTORY", variant="quiet", width=dp(146), height=dp(28))
         clear_btn.bind(on_release=lambda _b: self.clear_inventory())
         save_row.add_widget(clear_btn)
         panel.add_widget(save_row)
@@ -537,7 +537,7 @@ class InventoryScreen(Screen):
         self._refresh_inventory()
         self._rebuild_sets()
         if self._store.error:
-            self._toast("A MENTETT INVENTORY RÉSZBEN NEM OLVASHATÓ", "warn")
+            self._toast("SAVED INVENTORY COULD NOT BE READ", "warn")
 
     def _append_loaded(self, entry: Entry, count: int) -> None:
         total = self.total_count()
@@ -580,7 +580,7 @@ class InventoryScreen(Screen):
             return
         self._store.inventory = self._serialize_items()
         if not self._store.save():
-            self._toast("AZ INVENTORY MENTÉSE NEM SIKERÜLT", "crit")
+            self._toast("INVENTORY AUTOSAVE FAILED", "crit")
 
     def _toast(self, text: str, tone: str = "info") -> None:
         app = App.get_running_app()
@@ -658,8 +658,8 @@ class InventoryScreen(Screen):
         visible = rows[: self._visible_limit]
         if not rows:
             empty = BoxLayout(orientation="vertical", size_hint_y=None, height=dp(112), padding=(dp(8), dp(24)), spacing=dp(4))
-            empty.add_widget(make_label("NINCS TALÁLAT", size=9.2, color=t.MUTED, bold=True, halign="center", height=dp(20)))
-            empty.add_widget(make_label("Próbálj másik nevet vagy szakaszt.", size=7.4, color=t.FAINT, halign="center", height=dp(18)))
+            empty.add_widget(make_label("NO RESULTS", size=9.2, color=t.MUTED, bold=True, halign="center", height=dp(20)))
+            empty.add_widget(make_label("Try another name or archive.", size=7.4, color=t.FAINT, halign="center", height=dp(18)))
             self.catalog_list.add_widget(empty)
         else:
             for index, row_data in enumerate(visible):
@@ -670,7 +670,7 @@ class InventoryScreen(Screen):
             if remaining > 0:
                 more_wrap = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(36), padding=(dp(6), dp(4)), spacing=dp(6))
                 more_btn = TechButton(
-                    text=f"MUTASS MÉG {min(100, remaining)} TALÁLATOT",
+                    text=f"SHOW {min(100, remaining)} MORE RESULTS",
                     variant="outline",
                     width=dp(214),
                     height=dp(26),
@@ -680,7 +680,7 @@ class InventoryScreen(Screen):
                 more_wrap.add_widget(more_btn)
                 more_wrap.add_widget(Widget(size_hint_x=1))
                 self.catalog_list.add_widget(more_wrap)
-        self.catalog_count_label.text = f"TALÁLAT: {len(rows)} / {len(self._catalog_entries)}"
+        self.catalog_count_label.text = f"RESULTS: {len(rows)} / {len(self._catalog_entries)}"
         def _apply_scroll(_dt):
             self.catalog_scroll.scroll_y = 1.0 if scroll_to == "top" else 0.0
         Clock.schedule_once(_apply_scroll, 0)
@@ -707,7 +707,7 @@ class InventoryScreen(Screen):
             return False
         total = self.total_count()
         if total >= self.CAPACITY:
-            self._toast("AZ INVENTORY MEGTELT (256 HELY)", "warn")
+            self._toast("INVENTORY IS FULL (256 SLOTS)", "warn")
             return False
         add = max(1, min(int(count), self.CAPACITY - total))
         for item in self.items:
@@ -721,7 +721,7 @@ class InventoryScreen(Screen):
             self._persist_inventory()
         self._refresh_inventory()
         if announce:
-            self._toast(f"+{add} {entry.code} AZ INVENTORYBA", "ok")
+            self._toast(f"+{add} {entry.code} ADDED TO INVENTORY", "ok")
             self._log(f"Inventory: +{add} {entry.code} ({entry.title})", "ok")
         return True
 
@@ -731,7 +731,7 @@ class InventoryScreen(Screen):
                 continue
             if delta > 0:
                 if self.total_count() >= self.CAPACITY:
-                    self._toast("AZ INVENTORY MEGTELT (256 HELY)", "warn")
+                    self._toast("INVENTORY IS FULL (256 SLOTS)", "warn")
                     return
                 item["count"] += delta
             else:
@@ -748,7 +748,7 @@ class InventoryScreen(Screen):
         self.active_set_name = ""
         self._persist_inventory()
         self._refresh_inventory()
-        self._toast(f"− {entry.code} ELTÁVOLÍTVA", "info")
+        self._toast(f"− {entry.code} REMOVED", "info")
 
     def clear_inventory(self) -> None:
         if not self.items:
@@ -757,8 +757,8 @@ class InventoryScreen(Screen):
         self.active_set_name = ""
         self._persist_inventory()
         self._refresh_inventory()
-        self._toast("INVENTORY KIÜRÍTVE", "info")
-        self._log("Inventory kiürítve", "info")
+        self._toast("INVENTORY CLEARED", "info")
+        self._log("Inventory cleared", "info")
 
     def _build_inventory_row(self, item: dict[str, Any]) -> BoxLayout:
         entry: Entry = item["entry"]
@@ -795,14 +795,14 @@ class InventoryScreen(Screen):
         self.header_count.text = f"{total} / {self.CAPACITY} HELY"
         self.inv_gauge.value = (total / self.CAPACITY) if self.CAPACITY else 0.0
         active = self.active_set_name.upper() if self.active_set_name else "—"
-        self.inv_footer_label.text = f"AKTÍV SZETT: {active} · {len(self.items)} TÍPUS · {total} DB"
+        self.inv_footer_label.text = f"ACTIVE SET: {active} · {len(self.items)} TYPES · {total} COPIES"
         self.inv_list.clear_widgets()
         if not self.items:
             empty = BoxLayout(orientation="vertical", size_hint_y=None, height=dp(112), padding=(dp(8), dp(22)), spacing=dp(5))
-            empty.add_widget(make_label("AZ INVENTORY MÉG ÜRES", size=9.0, color=t.MUTED, bold=True, halign="center", height=dp(20)))
+            empty.add_widget(make_label("INVENTORY IS EMPTY", size=9.0, color=t.MUTED, bold=True, halign="center", height=dp(20)))
             empty.add_widget(
                 make_label(
-                    "Válassz szakaszt a katalógusban, keress, majd kattints egy sorra.\nBármelyik szekció bármelyik bejegyzése betehető.",
+                    "Pick an archive in the catalog, search, then click a row.\nAny entry from any section can be added.",
                     size=7.0,
                     color=t.FAINT,
                     halign="center",
@@ -828,16 +828,16 @@ class InventoryScreen(Screen):
             accent_color=t.hexc(accent),
         )
         top = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(14), spacing=dp(4))
-        top.add_widget(make_label("SAJÁT SZETT" if custom else "ELŐRE BEÁLLÍTOTT", size=6.1, color=accent, bold=True, size_hint_x=1, shorten=True))
-        top.add_widget(make_label(f"{count} DB", size=6.2, color=t.INK_SOFT, bold=True, halign="right", width=dp(44), size_hint_x=None))
+        top.add_widget(make_label("CUSTOM SET" if custom else "PRESET", size=6.1, color=accent, bold=True, size_hint_x=1, shorten=True))
+        top.add_widget(make_label(f"{count} PCS", size=6.2, color=t.INK_SOFT, bold=True, halign="right", width=dp(44), size_hint_x=None))
         card.add_widget(top)
         card.add_widget(make_label(name, size=9.0, color=t.INK, bold=True, height=dp(20), shorten=True))
-        meta_text = f"Frissítve: {updated or '—'}" if custom else description
+        meta_text = f"Updated: {updated or '—'}" if custom else description
         card.add_widget(make_label(meta_text, size=6.4, color=t.FAINT, height=dp(24), shorten=True))
         card.add_widget(Widget(size_hint_y=1))
         btn_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(25), spacing=dp(4))
         load_btn = TechButton(
-            text="BETÖLTÉS",
+            text="LOAD",
             variant="primary" if custom else "outline",
             width=dp(116) if custom else dp(176),
             height=dp(25),
@@ -845,7 +845,7 @@ class InventoryScreen(Screen):
         load_btn.bind(on_release=lambda _b, n=name, c=custom: self.load_set(n, is_custom=c))
         btn_row.add_widget(load_btn)
         if custom:
-            del_btn = TechButton(text="TÖRLÉS", variant="danger", width=dp(62), height=dp(25))
+            del_btn = TechButton(text="DELETE", variant="danger", width=dp(62), height=dp(25))
             del_btn.bind(on_release=lambda _b, n=name: self.delete_custom_set(n))
             btn_row.add_widget(del_btn)
         card.add_widget(btn_row)
@@ -866,11 +866,11 @@ class InventoryScreen(Screen):
                 spacing=dp(3),
                 accent_color=t.hexc(t.GOLD),
             )
-            placeholder.add_widget(make_label("SAJÁT SZETT", size=6.1, color=t.GOLD, bold=True))
-            placeholder.add_widget(make_label("MÉG NINCS SAJÁT SZETT", size=8.8, color=t.INK, bold=True, height=dp(20), shorten=True))
+            placeholder.add_widget(make_label("CUSTOM SET", size=6.1, color=t.GOLD, bold=True))
+            placeholder.add_widget(make_label("NO CUSTOM SETS YET", size=8.8, color=t.INK, bold=True, height=dp(20), shorten=True))
             placeholder.add_widget(
                 make_label(
-                    "Állítsd össze az inventoryt, adj nevet neki,\nmajd mentsd el. A saját szettek elsőbbséget élveznek.",
+                    "Build your inventory, give it a name,\nthen save it. Custom sets take priority.",
                     size=6.7,
                     color=t.FAINT,
                     height=dp(38),
@@ -904,12 +904,12 @@ class InventoryScreen(Screen):
         self.ensure_loaded()
         name = " ".join(self.set_name.text.split()).strip()
         if not name:
-            self._toast("ELŐBB ADJ NEVET A SZETTNEK", "warn")
+            self._toast("ENTER A SET NAME FIRST", "warn")
             return
         if len(name) > 36:
             name = name[:36].rstrip()
         if not self.items:
-            self._toast("AZ INVENTORY ÜRES — NEM MENTHETŐ SZETT", "warn")
+            self._toast("INVENTORY IS EMPTY — CANNOT SAVE SET", "warn")
             return
         existed = name in self.custom_sets
         self.custom_sets[name] = {
@@ -920,14 +920,14 @@ class InventoryScreen(Screen):
             self._store.inventory = self._serialize_items()
             self._store.sets = self.custom_sets
             if not self._store.save():
-                self._toast("A SZETT MENTÉSE NEM SIKERÜLT", "crit")
+                self._toast("SET SAVE FAILED", "crit")
                 return
         self.active_set_name = name
         self.set_name.text = ""
         self._rebuild_sets()
         self._refresh_inventory()
-        self._toast(("SZETT FRISSÍTVE: " if existed else "SZETT MENTVE: ") + name.upper(), "ok")
-        self._log(f"Inventory szett mentve: {name} ({self.total_count()} db)", "ok")
+        self._toast(("SET UPDATED: " if existed else "SET SAVED: ") + name.upper(), "ok")
+        self._log(f"Inventory set saved: {name} ({self.total_count()} items)", "ok")
 
     def load_set(self, name: str, *, is_custom: bool) -> None:
         self.ensure_loaded()
@@ -940,7 +940,7 @@ class InventoryScreen(Screen):
                     data = preset
                     break
         if data is None:
-            self._toast("A SZETT NEM TALÁLHATÓ", "warn")
+            self._toast("SET NOT FOUND", "warn")
             return
         resolved: list[dict[str, Any]] = []
         total = 0
@@ -968,14 +968,14 @@ class InventoryScreen(Screen):
                 resolved.append({"entry": entry, "count": count})
             total += count
         if not resolved:
-            self._toast("A SZETT ÜRES VAGY NEM TALÁLHATÓ", "warn")
+            self._toast("SET IS EMPTY OR NOT FOUND", "warn")
             return
         self.items = resolved
         self.active_set_name = name
         self._persist_inventory()
         self._refresh_inventory()
-        self._toast(f"SZETT BETÖLTVE: {name.upper()}", "ok")
-        self._log(f"Inventory szett betöltve: {name} ({total} db)", "ok")
+        self._toast(f"SET LOADED: {name.upper()}", "ok")
+        self._log(f"Inventory set loaded: {name} ({total} items)", "ok")
 
     def delete_custom_set(self, name: str) -> None:
         self.ensure_loaded()
@@ -989,5 +989,5 @@ class InventoryScreen(Screen):
             self.active_set_name = ""
         self._rebuild_sets()
         self._refresh_inventory()
-        self._toast(f"SZETT TÖRÖLVE: {name.upper()}", "ok")
-        self._log(f"Inventory szett törölve: {name}", "info")
+        self._toast(f"SET DELETED: {name.upper()}", "ok")
+        self._log(f"Inventory set deleted: {name}", "info")

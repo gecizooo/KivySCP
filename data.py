@@ -33,32 +33,32 @@ class Section:
     file: str
     collection: str
     count: int
-    group: str = "KITERJESZTÉS"
+    group: str = "EXTENSIONS"
     kind: str = "entity"
 
 
 SECTIONS: tuple[Section, ...] = (
-    Section("SCP", "SCP", "Főarchívum", "scps.json", "scps", 3000, "MAG", "scp"),
-    Section("SCP7K", "SCP-7K", "Katalógus", "simple_scps.json", "scps", 4000, "MAG", "simple"),
-    Section("DIM", "DIM", "Interdim. SCP", "interdimensional.json", "scps", 100, "MAG", "dimension_scp"),
-    Section("MTF", "MTF", "Mobilis csoportok", "mtf.json", "mtfs", 150, "KITERJESZTÉS", "mtf"),
-    Section("DEVIL", "DEVIL", "SCP-DEVIL", "devils.json", "devils", 5300, "KITERJESZTÉS", "entity"),
-    Section("PC", "PC", "SCP-PC", "pcs.json", "pcs", 500, "KITERJESZTÉS", "entity"),
-    Section("ITEM", "ITEM", "SCP-ITEM", "items.json", "items", 10000, "KITERJESZTÉS", "entity"),
-    Section("GATES", "GATES", "Kapuk", "gates.json", "gates", 100, "KITERJESZTÉS", "entity"),
-    Section("ANOMALY", "ANOMALY", "Jelenségek", "anomalies.json", "anomalies", 100, "KITERJESZTÉS", "entity"),
-    Section("GU", "GU", "SCP-GU", "gu.json", "gus", 1165, "KITERJESZTÉS", "entity"),
-    Section("JJK", "JJK", "Jujutsu Kaisen", "jjk.json", "jjk", 1500, "KITERJESZTÉS", "jjk"),
-    Section("RELIC", "RELIC", "Relikviák", "relics.json", "relics", 100, "KITERJESZTÉS", "entity"),
-    Section("JP", "SCP-JP", "Japán ág", "jp.json", "jps", 100, "KITERJESZTÉS", "entity"),
-    Section("JJKTECH", "JJK-T", "Átoktechnikák", "jjk.json", "techniques", 100, "KITERJESZTÉS", "technique"),
-    Section("GHOUL", "GHOUL", "SCP-GHOUL", "ghouls.json", "ghouls", 100, "KITERJESZTÉS", "entity"),
-    Section("SINS", "SINS", "SCP-SINS", "sins.json", "sins", 100, "KITERJESZTÉS", "entity"),
-    Section("SHADOW", "SHADOW", "SCP-SHADOW", "shadow.json", "shadow", 2500, "KITERJESZTÉS", "entity"),
-    Section("LIBRARY", "LIB", "Illuminatus", "illuminatus.json", "books", 1472, "KITERJESZTÉS", "book"),
-    Section("LEVELS", "LEVEL", "Keter felett", "levels.json", "levels", 6, "KITERJESZTÉS", "level"),
-    Section("COUNCIL", "O5", "Tanácsok", "councils.json", "councils", 5, "KITERJESZTÉS", "council"),
-    Section("INTERDIMIDRI", "INTER", "Interdimidri", "interdimidri.json", "interdimidri", 200, "KITERJESZTÉS", "entity"),
+    Section("SCP", "SCP", "Main Archive", "scps.json", "scps", 3000, "CORE", "scp"),
+    Section("SCP7K", "SCP-7K", "Catalog", "simple_scps.json", "scps", 4000, "CORE", "simple"),
+    Section("DIM", "DIM", "Interdim. SCP", "interdimensional.json", "scps", 100, "CORE", "dimension_scp"),
+    Section("MTF", "MTF", "MTF Units", "mtf.json", "mtfs", 150, "EXTENSIONS", "mtf"),
+    Section("DEVIL", "DEVIL", "SCP-DEVIL", "devils.json", "devils", 5300, "EXTENSIONS", "entity"),
+    Section("PC", "PC", "SCP-PC", "pcs.json", "pcs", 500, "EXTENSIONS", "entity"),
+    Section("ITEM", "ITEM", "SCP-ITEM", "items.json", "items", 10000, "EXTENSIONS", "entity"),
+    Section("GATES", "GATES", "Gates", "gates.json", "gates", 100, "EXTENSIONS", "entity"),
+    Section("ANOMALY", "ANOMALY", "Anomalies", "anomalies.json", "anomalies", 100, "EXTENSIONS", "entity"),
+    Section("GU", "GU", "SCP-GU", "gu.json", "gus", 1165, "EXTENSIONS", "entity"),
+    Section("JJK", "JJK", "Jujutsu Kaisen", "jjk.json", "jjk", 1500, "EXTENSIONS", "jjk"),
+    Section("RELIC", "RELIC", "Relics", "relics.json", "relics", 100, "EXTENSIONS", "entity"),
+    Section("JP", "SCP-JP", "Japan Branch", "jp.json", "jps", 100, "EXTENSIONS", "entity"),
+    Section("JJKTECH", "JJK-T", "Cursed Techniques", "jjk.json", "techniques", 100, "EXTENSIONS", "technique"),
+    Section("GHOUL", "GHOUL", "SCP-GHOUL", "ghouls.json", "ghouls", 100, "EXTENSIONS", "entity"),
+    Section("SINS", "SINS", "SCP-SINS", "sins.json", "sins", 100, "EXTENSIONS", "entity"),
+    Section("SHADOW", "SHADOW", "SCP-SHADOW", "shadow.json", "shadow", 2500, "EXTENSIONS", "entity"),
+    Section("LIBRARY", "LIB", "Illuminatus", "illuminatus.json", "books", 1472, "EXTENSIONS", "book"),
+    Section("LEVELS", "LEVEL", "Beyond Keter", "levels.json", "levels", 6, "EXTENSIONS", "level"),
+    Section("COUNCIL", "O5", "Councils", "councils.json", "councils", 5, "EXTENSIONS", "council"),
+    Section("INTERDIMIDRI", "INTER", "Interdimidri", "interdimidri.json", "interdimidri", 200, "EXTENSIONS", "entity"),
 )
 
 SECTION_BY_KEY = {section.key: section for section in SECTIONS}
@@ -177,45 +177,45 @@ def _series_for_scp(raw_id: str) -> str:
     except ValueError:
         return "ISMERETLEN"
     if number < 1000:
-        return "I. SOROZAT"
+        return "SERIES I"
     if number < 2000:
-        return "II. SOROZAT"
+        return "SERIES II"
     if number < 3000:
-        return "III. SOROZAT"
+        return "SERIES III"
     if number < 4000:
-        return "IV. SOROZAT"
+        return "SERIES IV"
     if number < 5000:
-        return "V. SOROZAT"
+        return "SERIES V"
     if number < 6000:
-        return "VI. SOROZAT"
+        return "SERIES VI"
     if number < 7000:
-        return "VII. SOROZAT"
-    return "VIII. SOROZAT"
+        return "SERIES VII"
+    return "SERIES VIII"
 
 
 def _site_for(section: Section, seed: int) -> str:
     if section.key in {"LEVELS", "COUNCIL"}:
-        return "O5 TANÁCS"
+        return "O5 COUNCIL"
     if section.key == "LIBRARY":
-        return "ILLUMINATUS-KÖNYVTÁR"
+        return "ILLUMINATUS LIBRARY"
     if section.key == "DIM":
-        return "DIMENZIÓ-07"
+        return "DIMENSION-07"
     if section.key == "INTERDIMIDRI":
-        return "FÖLÉRENDELT-01"
+        return "SUPERIOR-01"
     if section.key == "MTF":
-        return "MOBIL-PARANCSNOKSÁG"
-    return f"TELEPHELY-{seed % 19 + 1:02d}"
+        return "MOBILE COMMAND"
+    return f"SITE-{seed % 19 + 1:02d}"
 
 
 def _object_class(section: Section, item: dict[str, Any]) -> str:
     if section.kind == "mtf":
         return "MTF"
     if section.kind == "book":
-        return "KÖTET"
+        return "BOOK"
     if section.kind == "council":
-        return "TANÁCS"
+        return "COUNCIL"
     if section.kind == "level":
-        return _clean(item.get("tier") or "SZINT").upper()
+        return _clean(item.get("tier") or "LEVEL").upper()
     for key in CLASS_KEYS:
         value = _clean(item.get(key))
         if value:
@@ -233,7 +233,7 @@ def _code_for(section: Section, item: dict[str, Any]) -> str:
     if section.kind in {"scp", "simple", "dimension_scp"}:
         raw = re.sub(r"^SCP-", "", raw, flags=re.I)
         return f"SCP-{raw}"
-    return raw or "ISMERETLEN"
+    return raw or "UNKNOWN"
 
 
 def _title_for(section: Section, item: dict[str, Any]) -> str:
@@ -243,17 +243,57 @@ def _title_for(section: Section, item: dict[str, Any]) -> str:
     return _code_for(section, item)
 
 
+STATUS_EN = {
+    "AKTÍV": "ACTIVE",
+    "ARCHIVÁLT": "ARCHIVED",
+    "CSENDES": "SILENT",
+    "DIGITÁLIS MÁSOLAT": "DIGITAL COPY",
+    "DOKUMENTÁLT": "DOCUMENTED",
+    "ELSZÖKÖTT": "ESCAPED",
+    "FELTÖLTÉS ALATT": "RECHARGING",
+    "FÖLÉRENDELT": "SUPERIOR",
+    "HASZNÁLATBAN": "IN USE",
+    "ISMERETLEN": "UNKNOWN",
+    "JELÖLT": "MARKED",
+    "KARANTÉNBAN": "QUARANTINED",
+    "KARBANTARTVA": "MAINTAINED",
+    "KIADTÁK": "RELEASED",
+    "KUTATOTT": "RESEARCHED",
+    "KÖLCSÖNZÖTT": "LOANED",
+    "KÖLCSÖNÖZHETŐ": "AVAILABLE",
+    "LEZÁRVA": "SEALED",
+    "MEGFIGYELT": "OBSERVED",
+    "MINŐSÍTETT": "CLASSIFIED",
+    "NYITVA": "OPEN",
+    "OFFLINE": "OFFLINE",
+    "OLVASHATÓ": "READABLE",
+    "RAKTÁRBAN": "STORED",
+    "REGISZTRÁLT": "REGISTERED",
+    "RESTAURÁLÁS ALATT": "UNDER RESTORATION",
+    "RÖGZÍTETT": "RECORDED",
+    "SEMLEGESÍTVE": "NEUTRALIZED",
+    "STABIL": "STABLE",
+    "SZERZŐDÉS ALATT": "UNDER CONTRACT",
+    "TÁROLT": "CONTAINED",
+    "VIZSGÁLT": "EXAMINED",
+    "ZÁRT GYŰJTEMÉNY": "CLOSED COLLECTION",
+    "ZÁRVA": "CLOSED",
+    "ÁTSZERVEZÉS ALATT": "REORGANIZING",
+}
+
+
 def _status_for(item: dict[str, Any], section: Section) -> str:
     status = _clean(item.get("status"))
     if status:
-        return status.upper()
+        upper = status.upper()
+        return STATUS_EN.get(upper, upper)
     if section.kind == "scp":
-        return "ARCHIVÁLT"
+        return "ARCHIVED"
     if section.kind == "simple":
-        return "KATALÓGUS"
+        return "CATALOG"
     if section.kind == "book":
-        return "OLVASHATÓ"
-    return "NYILVÁNTARTVA"
+        return "READABLE"
+    return "REGISTERED"
 
 
 def _split_bullet(text: str) -> tuple[str, str, str, str] | None:
@@ -322,45 +362,45 @@ def _main_sections(item: dict[str, Any]) -> tuple[str, str, str, list[RawSection
 
 
 FIELD_SECTIONS = (
-    ("role", "Szerep"),
-    ("concept", "Koncepció"),
-    ("mandate", "Mandátum"),
-    ("domain", "Terület"),
-    ("effect", "Hatás"),
-    ("usage", "Használat"),
-    ("containment", "Tárolási eljárás"),
-    ("origin", "Eredet"),
-    ("summary", "Összefoglaló"),
-    ("warning", "Figyelmeztetés"),
+    ("role", "Role"),
+    ("concept", "Concept"),
+    ("mandate", "Mandate"),
+    ("domain", "Domain"),
+    ("effect", "Effect"),
+    ("usage", "Usage"),
+    ("containment", "Containment"),
+    ("origin", "Origin"),
+    ("summary", "Summary"),
+    ("warning", "Warning"),
 )
 
 LIST_FIELDS = (
-    ("abilities", "Képességek"),
-    ("equipment", "Felszerelés"),
-    ("benefits", "Előnyök"),
-    ("instructions", "Protokoll"),
-    ("contracts", "Szerződések"),
-    ("responsibilities", "Felelősségek"),
-    ("related", "Kapcsolódó dokumentumok"),
-    ("explanation", "Magyarázat"),
+    ("abilities", "Abilities"),
+    ("equipment", "Equipment"),
+    ("benefits", "Benefits"),
+    ("instructions", "Protocol"),
+    ("contracts", "Contracts"),
+    ("responsibilities", "Responsibilities"),
+    ("related", "Related Documents"),
+    ("explanation", "Explanation"),
 )
 
 META_KEYS = {
-    "category": "Kategória",
-    "danger_class": "Veszélyességi osztály",
-    "object_class": "Objektumosztály",
-    "dimension_class": "Dimenziósztály",
-    "tier": "Szint",
-    "rank": "Rang",
-    "founded": "Alapítva",
-    "strength": "Létszám",
-    "losses": "Veszteség",
-    "clearance": "Engedély",
-    "year": "Év",
-    "author": "Szerző",
-    "rarity": "Ritkaság",
-    "shelf": "Polc",
-    "status": "Állapot",
+    "category": "Category",
+    "danger_class": "Danger Class",
+    "object_class": "Object Class",
+    "dimension_class": "Dimension Class",
+    "tier": "Tier",
+    "rank": "Rank",
+    "founded": "Founded",
+    "strength": "Strength",
+    "losses": "Losses",
+    "clearance": "Clearance",
+    "year": "Year",
+    "author": "Author",
+    "rarity": "Rarity",
+    "shelf": "Shelf",
+    "status": "Status",
 }
 
 
@@ -382,7 +422,7 @@ def _generic_sections(item: dict[str, Any], section: Section) -> tuple[str, str,
     if len(paragraphs) > 1:
         sections.append(
             RawSection(
-                label_hu="Dokumentáció",
+                label_hu="Documentation",
                 label_en="Documentation",
                 paragraphs_hu=paragraphs[1:],
                 paragraphs_en=paragraphs[1:],
@@ -446,7 +486,7 @@ def _generic_sections(item: dict[str, Any], section: Section) -> tuple[str, str,
         if rendered_hu:
             sections.append(
                 RawSection(
-                    label_hu="Bevetési jelentések",
+                    label_hu="Operations",
                     label_en="Operations",
                     paragraphs_hu=rendered_hu,
                     paragraphs_en=rendered_hu,
@@ -456,9 +496,9 @@ def _generic_sections(item: dict[str, Any], section: Section) -> tuple[str, str,
 
     if section.kind == "entity" and not sections:
         for field_name, label in (
-            ("effect", "Hatás"),
-            ("usage", "Használat"),
-            ("containment", "Tárolási eljárás"),
+            ("effect", "Effect"),
+            ("usage", "Usage"),
+            ("containment", "Containment"),
         ):
             value = _clean(item.get(field_name))
             if value:
@@ -477,16 +517,16 @@ def _generic_sections(item: dict[str, Any], section: Section) -> tuple[str, str,
 
 def _meta_for(section: Section, item: dict[str, Any], entry: Entry) -> list[tuple[str, str]]:
     meta: list[tuple[str, str]] = [
-        ("Azonosító", entry.code),
-        ("Szekció", section.code),
-        ("Osztály", entry.object_class),
-        ("Sorozat", entry.series),
-        ("Állapot", entry.status),
-        ("Telephely", entry.site),
-        ("Engedély", f"{entry.clearance}. szint"),
-        ("Kockázat", "●" * entry.danger + "○" * (5 - entry.danger)),
-        ("Ellenőrzőösszeg", entry.checksum),
-        ("Frissítve", entry.stamp),
+        ("ID", entry.code),
+        ("Section", section.code),
+        ("Class", entry.object_class),
+        ("Series", entry.series),
+        ("Status", entry.status),
+        ("Site", entry.site),
+        ("Clearance", f"{entry.clearance}. level"),
+        ("Risk", "●" * entry.danger + "○" * (5 - entry.danger)),
+        ("Checksum", entry.checksum),
+        ("Updated", entry.stamp),
     ]
     for key, label in META_KEYS.items():
         value = _clean(item.get(key))
@@ -626,7 +666,7 @@ class ArchiveStore:
             return self._cache[key]
         path = self.data_dir / section.file
         if not path.exists():
-            self.error = f"Hiányzó adatfájl: {path}"
+            self.error = f"Missing data file: {path}"
             entries = _fallback_entries(section)
         else:
             try:

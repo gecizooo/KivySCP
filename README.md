@@ -1,47 +1,46 @@
-# SCP // ENTITÁSARCHÍVUM — Kivy terminál
+# SCP // ENTITY ARCHIVE — Kivy Terminal
 
-Túltervezett, „containment terminal” hangulatú Kivy-asztalapplikáció a
-`../scp-entitas-archivum` archívumhoz. A dizájn szándékosan sűrű:
-monospace címkék, osztályozósávok, sarokjelölők, radar, barcode,
-műszaki rácsvonalak, élő rendszernapló, 30 598 bejegyzés.
+Overdesigned "containment terminal" Kivy desktop application for the
+`../scp-entitas-archivum` archive. The interface is deliberately dense:
+monospace labels, classification strips, corner markers, radar, barcode,
+technical grid lines, live system log — **30,598 records**, English UI.
 
-## Mit tud?
+## Features
 
-- **Főarchívum és minden szekció** – SCP (3 000), SCP-7K (4 000), SCP-DEVIL
-  (5 300), SCP-ITEM (10 000), SCP-SHADOW (2 500, ebből 1 600 Nightmare),
-  SCP-GU (1165), SCP-JJK (1 500 entitás + 100 átoktechnika), SCP-RELIC (100),
-  SCP-JP (100), SCP-PC (500), MTF (150), GATES, ANOMALY, GHOUL, SINS, Illuminatus, Keter feletti szintek, Tanácsok,
-  Interdimidri és a dimenziós SCP-k.
-- **Keresés és szűrés** – azonnali szöveges keresés, osztálychipek,
-  `class:keter`, `series:II`, `id:001` típusú keresőtokenek.
-- **Dossziénézet** – magyar/angol dokumentumnyelv-váltás, metaadat-rács,
-  szekciókra bontott tartalom, kapcsolódó dokumentumok, barcode,
-  ellenőrzőösszeg, olvasási idő.
-- **Redakciós mód** – a telephely, engedély, checksum és dátum maszkolása.
-- **Nagy Inventory és szettek** – külön **INVENTORY** képernyő 256 hellyel.
-  A katalógusból bármelyik szekció bármelyik bejegyzése betehető
-  (kereséssel és lapozással), a dossziékból az `INVENTORY+` gombbal is.
-  A saját szettek névvel menthetők, betölthetők és törölhetők; mellettük
-  néhány előre beállított szett is elérhető. Az inventory és a saját szettek
-  automatikusan mentődnek az `inventory_sets.json` fájlba.
-- **Élő műszerfal** – szektorradar, oszcilloszkóp, rendszernapló,
-  véletlen dosszié, előző/következő, HTML-megnyitás böngészőben.
-- **Rendszerdiagnosztika** – szekciókihasználtság, állapotkártyák,
-  nagy radar, napló.
+- **Main archive and every section** – SCP (3,000), SCP-7K (4,000),
+  SCP-DEVIL (5,300), SCP-ITEM (10,000), SCP-SHADOW (2,500, including 1,600
+  Nightmares), SCP-GU (1,165), SCP-JJK (1,500 entities + 100 techniques),
+  SCP-RELIC (100), SCP-JP (100), SCP-PC (500), MTF (150), GATES (100),
+  ANOMALY (100), GHOUL (100), SINS (100), Illuminatus (1,472),
+  Beyond Keter levels, Councils and Interdimensional SCPs.
+- **Search and filtering** – instant text search, class chips and query tokens
+  such as `class:keter`, `series:II` and `id:001`.
+- **Dossier view** – document language EN/HU toggle, metadata grid, sectioned
+  content, related documents, barcode, checksum and reading time. English is
+  the default UI and document language; `Ctrl+L` switches document content.
+- **Redaction mode** – masks site, clearance, checksum, date and risk values.
+- **Large Inventory and sets** – dedicated **INVENTORY** screen with 256 slots.
+  Any entry from any archive section can be added from the catalog (search and
+  paging), or from a dossier via `INVENTORY+`. Custom sets can be saved by
+  name, loaded and deleted; a few preset sets are also available. Inventory
+  and custom sets are saved automatically to `inventory_sets.json`.
+- **Live dashboard** – sector radar, oscilloscope, system log, random dossier,
+  previous/next, open HTML version in browser.
+- **System diagnostics** – section utilization, status cards, large radar, log.
 
-## Indítás
+## Running
 
-A legegyszerűbb indítás:
+The easiest way:
 
 ```bash
 cd /home/mart/scp-kivy
 ./run.sh
 ```
 
-A `run.sh` szükség esetén létrehozza a `.venv` virtuális környezetet, és ha
-nincs benne Kivy, telepíti a `requirements.txt` alapján. A meglévő `.venv`
-`--system-site-packages` módban készült, így a gépen már meglévő Kivy 2.3.1-et
-használja. Teljesen izolált venvhez (ha van szabad hely):
+`run.sh` creates the `.venv` virtual environment if needed and installs Kivy
+from `requirements.txt` if it is missing. The existing `.venv` was created with
+`--system-site-packages`, so it uses the system Kivy 2.3.1. For a fully
+isolated venv (if you have enough free space):
 
 ```bash
 rm -rf .venv
@@ -49,76 +48,80 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-A projekt mappájában található `KivySCP.desktop` fájl használható asztali
-indítóként is (az `Exec` a helyi `/home/mart/scp-kivy/run.sh` útvonalra mutat).
+The `KivySCP.desktop` file in the project directory can also be used as a
+desktop launcher (its `Exec` points to `/home/mart/scp-kivy/run.sh`).
 
-## Adatok
+## Data
 
-Az app alapból a szomszédos archívumot olvassa:
+By default the app reads the neighbouring archive:
 
 ```text
 ../scp-entitas-archivum/data/*.json
 ```
 
-Másik adatmappa:
+Different data directory:
 
 ```bash
-SCP_ARCHIVE_DATA=/út/az/adatokhoz ./run.sh
+SCP_ARCHIVE_DATA=/path/to/data ./run.sh
 ```
 
-Ha az adatok nem találhatók, az app néhány beépített mintával is elindul.
+If the data files are missing, the app still starts with a few built-in
+samples.
 
-Az inventory és a saját szettek mentési helye alapból:
+Inventory and custom set storage defaults to:
 
 ```text
 inventory_sets.json
 ```
 
-Másik mentési fájl:
+Different storage file:
 
 ```bash
-SCP_INVENTORY_FILE=/út/inventory_sets.json ./run.sh
+SCP_INVENTORY_FILE=/path/to/inventory_sets.json ./run.sh
 ```
 
-## Gyorsbillentyűk
+## Keyboard Shortcuts
 
-| Billentyű | Művelet |
+| Key | Action |
 | --- | --- |
-| `Ctrl+F` | Keresőmező fókuszálása |
-| `Ctrl+R` | Véletlen dosszié |
-| `Ctrl+L` | Dokumentum nyelve HU/EN |
-| `Ctrl+D` | Redakció be/ki |
-| `Ctrl+I` | Inventory képernyő megnyitása |
-| `Esc` | Vissza az archívumba |
-| `F1` | Súgó |
-| `/` | Keresés (archívumban) |
-| `Enter` | Keresés azonnali futtatása |
+| `Ctrl+F` | Focus search field |
+| `Ctrl+R` | Open a random dossier |
+| `Ctrl+L` | Toggle document content EN/HU |
+| `Ctrl+D` | Toggle redaction layer |
+| `Ctrl+I` | Open the Inventory screen |
+| `Esc` | Back to archive |
+| `F1` | Help |
+| `/` | Search (in archive) |
+| `Enter` | Run search immediately |
 
-## Fejlesztői kapcsolók
+## Developer Options
 
-A képernyőképek készítéséhez:
+For screenshots and quick navigation:
 
 ```bash
 .venv/bin/python app.py --section ITEM --screenshot /tmp/scp.png
 .venv/bin/python app.py --detail SCP-001 --no-access --shot-delay 4.5 --screenshot /tmp/scp_detail.png
-.venv/bin/python app.py --detail SCP-001 --english --redact --screenshot /tmp/scp_en.png
+.venv/bin/python app.py --detail SCP-001 --redact --screenshot /tmp/scp_en.png
 .venv/bin/python app.py --screen system --screenshot /tmp/scp_system.png
+.venv/bin/python app.py --screen inventory --screenshot /tmp/scp_inventory.png
 .venv/bin/python app.py --detail SCP-001 --bottom --screenshot /tmp/scp_bottom.png
 ```
 
-- `--no-access`: kihagyja a dossziényitási animációt.
-- `--shot-delay`: képkészítés késleltetése másodpercben.
-- `--bottom`: a nézet aljára görgetés a kép előtt.
+- `--no-access`: skips the dossier access animation.
+- `--shot-delay`: screenshot delay in seconds.
+- `--bottom`: scrolls to the bottom before taking the screenshot.
+- `--hungarian`: starts with Hungarian document content/labels instead of the
+  default English UI.
 
-## Fájlok
+## Files
 
-- `app.py` – alkalmazás, fejléc, lábléc, navigáció, overlay-ek.
-- `screens.py` – archívum, dosszié, rendszerdiagnosztika, oldalsávok.
-- `widgets.py` – panelek, gombok, radar, oszcilloszkóp, barcode, ticker.
-- `data.py` – JSON-betöltés, normalizálás, származtatott metaadatok.
-- `inventory.py` – nagy inventory, katalógus, saját és előre beállított szettek.
-- `theme.py` – színek, fontok, metrikák.
-- `inventory_sets.json` – a helyi inventory- és szettmentés (gitignore-olva).
-- `assets/icon.png` – ablakikon.
+- `app.py` – application, header, footer, navigation, overlays, shortcuts.
+- `screens.py` – archive, dossier, system diagnostics, side rails.
+- `widgets.py` – panels, buttons, radar, oscilloscope, barcode, ticker.
+- `inventory.py` – large inventory, catalog, custom and preset sets.
+- `data.py` – JSON loading, normalization, derived metadata, English UI labels.
+- `theme.py` – colors, fonts, metrics.
+- `inventory_sets.json` – local inventory and set save file (gitignored).
+- `assets/icon.png` – window icon.
 
-Fan-made projekt; nem hivatalos SCP Foundation-kiadvány.
+Fan-made project; unofficial SCP Foundation publication.

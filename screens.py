@@ -1,4 +1,4 @@
-"""Képernyők: archívum, dosszié, rendszerdiagnosztika, oldalsávok."""
+"""Screens: archive, dossier, system diagnostics, side rails."""
 
 from __future__ import annotations
 
@@ -150,7 +150,7 @@ class SectionPanel(TechPanel):
         kwargs.setdefault("accent_color", t.hexc(t.RED, 0.55))
         super().__init__(**kwargs)
         label = section.label_en if lang == "EN" and section.label_en else section.label_hu
-        self.add_widget(_panel_header(f"{index:02d}", label or "DOKUMENTÁCIÓ"))
+        self.add_widget(_panel_header(f"{index:02d}", label or "DOCUMENTATION"))
         body = section.hu
         paragraphs = section.paragraphs_hu
         if lang == "EN":
@@ -159,7 +159,7 @@ class SectionPanel(TechPanel):
         if body:
             paragraphs = list(paragraphs) + [part.strip() for part in str(body).split("\n") if part.strip()]
         if not paragraphs:
-            self.add_widget(AutoLabel(text="A bejegyzés tartalma nem elérhető.", font_name=t.FONT_SERIF, font_size=sp(12), color=t.hexc(t.FAINT)))
+            self.add_widget(AutoLabel(text="Entry content is unavailable.", font_name=t.FONT_SERIF, font_size=sp(12), color=t.hexc(t.FAINT)))
         else:
             for paragraph in paragraphs:
                 if section.bullets:
@@ -188,7 +188,7 @@ class QuotePanel(TechPanel):
         kwargs.setdefault("padding", (dp(18), dp(12)))
         kwargs.setdefault("accent_color", t.hexc(t.RED))
         super().__init__(**kwargs)
-        self.add_widget(make_label("IDÉZET / QUOTE", size=7.2, color=t.RED_BRIGHT, bold=True))
+        self.add_widget(make_label("QUOTE", size=7.2, color=t.RED_BRIGHT, bold=True))
         quote = quote.strip()
         if quote.startswith("„"):
             quote = quote[1:]
@@ -218,7 +218,7 @@ class DocHeader(BoxLayout):
         kicker.add_widget(logo)
         kicker.add_widget(
             make_label(
-                f"ENTITÁSDOKUMENTUM  /  {entry.series}  /  {entry.object_class}",
+                f"ENTITY DOCUMENT  /  {entry.series}  /  {entry.object_class}",
                 size=7.6,
                 color=t.RED_BRIGHT,
                 bold=True,
@@ -246,9 +246,9 @@ class DocHeader(BoxLayout):
             )
         pills = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(24), spacing=dp(6))
         pills.add_widget(Pill(entry.object_class, t.class_color(entry.object_class)))
-        pills.add_widget(Pill(entry.status, t.GREEN if "AKTÍV" in entry.status.upper() or "TÁROLT" in entry.status.upper() else t.MUTED))
-        pills.add_widget(Pill(f"{entry.clearance}. SZINT", t.GOLD))
-        pills.add_widget(Pill(f"KOCKÁZAT {entry.danger}/5", t.RED_BRIGHT if entry.danger >= 4 else t.AMBER))
+        pills.add_widget(Pill(entry.status, t.GREEN if any(word in entry.status.upper() for word in ("ACTIVE", "CONTAINED", "READABLE", "REGISTERED", "OBSERVED")) else t.MUTED))
+        pills.add_widget(Pill(f"{entry.clearance}. LEVEL", t.GOLD))
+        pills.add_widget(Pill(f"RISK {entry.danger}/5", t.RED_BRIGHT if entry.danger >= 4 else t.AMBER))
         self.add_widget(pills)
         self.add_widget(Divider(color=t.hexc(t.LINE), height=dp(1)))
         self.bind(minimum_height=self.setter("height"))
@@ -262,7 +262,7 @@ class DocSideData(TechPanel):
         kwargs.setdefault("spacing", dp(6))
         kwargs.setdefault("accent_color", t.hexc(t.RED, 0.5))
         super().__init__(**kwargs)
-        self.add_widget(_panel_header("Σ", "DOSSZIÉ-INTEGRITÁS"))
+        self.add_widget(_panel_header("Σ", "DOSSIER INTEGRITY"))
         row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(62), spacing=dp(16))
         left = BoxLayout(orientation="vertical", size_hint_x=1, spacing=dp(4))
         left.add_widget(Barcode(seed=entry.barcode_seed, height=dp(34)))
@@ -272,10 +272,10 @@ class DocSideData(TechPanel):
         words = len(entry.intro_hu.split()) + sum(len(section.hu.split()) for section in entry.raw_sections)
         read_minutes = max(1, math.ceil(words / 180))
         for caption, value in (
-            ("OLVASÁSI IDŐ", f"~{read_minutes} perc"),
-            ("FRISSÍTVE", "████-██-██" if redacted else entry.stamp),
-            ("KOORDINÁTA", "██.████° / █.████°" if redacted else f"41.4036° N / 2.1744° E"),
-            ("DOKUMENTUM NYELVE", lang),
+            ("READING TIME", f"~{read_minutes} min"),
+            ("UPDATED", "████-██-██" if redacted else entry.stamp),
+            ("COORDINATE", "██.████° / █.████°" if redacted else f"41.4036° N / 2.1744° E"),
+            ("DOCUMENT LANGUAGE", lang),
         ):
             line = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(13), spacing=dp(6))
             line.add_widget(make_label(caption, size=6.8, color=t.FAINT, size_hint_x=1))
@@ -293,9 +293,9 @@ class RelatedPanel(TechPanel):
         kwargs.setdefault("padding", (dp(15), dp(12)))
         kwargs.setdefault("spacing", dp(9))
         super().__init__(**kwargs)
-        self.add_widget(_panel_header("↗", "KAPCSOLÓDÓ DOKUMENTUMOK"))
+        self.add_widget(_panel_header("↗", "RELATED DOCUMENTS"))
         if not entry.related:
-            self.add_widget(make_label("Nincs regisztrált kereszthivatkozás.", size=9, color=t.FAINT))
+            self.add_widget(make_label("No registered cross-references.", size=9, color=t.FAINT))
         else:
             row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(28), spacing=dp(6))
             for code in entry.related[:6]:
@@ -315,7 +315,7 @@ class DocEndBar(BoxLayout):
         kwargs.setdefault("height", dp(24))
         kwargs.setdefault("padding", (dp(2), 0))
         super().__init__(orientation="horizontal", **kwargs)
-        self.add_widget(make_label("■ DOKUMENTUM VÉGE", size=7.2, color=t.FAINT, bold=True, size_hint_x=None))
+        self.add_widget(make_label("■ END OF DOCUMENT", size=7.2, color=t.FAINT, bold=True, size_hint_x=None))
         self.add_widget(Widget(size_hint_x=1))
         self.add_widget(make_label(f"{entry.code}  //  {entry.checksum}", size=7.2, color=t.FAINT))
 
@@ -341,11 +341,11 @@ class ArchiveScreen(Screen):
 
         header = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(76), spacing=dp(16))
         left = BoxLayout(orientation="vertical", spacing=dp(1), size_hint=(1, None), height=dp(70), pos_hint={"center_y": 0.5})
-        self.kicker = make_label("ADATBÁZIS // SCP", size=7.5, color=t.RED_BRIGHT, bold=True)
+        self.kicker = make_label("DATABASE // SCP", size=7.5, color=t.RED_BRIGHT, bold=True)
         title_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(34), spacing=dp(8))
         title_row.add_widget(
             Label(
-                text="ARCHÍVUM",
+                text="ARCHIVE",
                 font_name=t.FONT_DISPLAY,
                 font_size=sp(29),
                 color=t.hexc(t.INK),
@@ -355,18 +355,18 @@ class ArchiveScreen(Screen):
                 width=dp(198),
             )
         )
-        self.section_title = make_label("FŐARCHÍVUM", size=8, color=t.FAINT, bold=True)
+        self.section_title = make_label("MAIN ARCHIVE", size=8, color=t.FAINT, bold=True)
         title_row.add_widget(self.section_title)
         left.add_widget(self.kicker)
         left.add_widget(title_row)
-        self.total_label = make_label("3 000 BEJEGYZÉS", size=8, color=t.GOLD, bold=True, halign="right")
+        self.total_label = make_label("3 000 ENTRIES", size=8, color=t.GOLD, bold=True, halign="right")
         left.add_widget(self.total_label)
         header.add_widget(left)
         header.add_widget(Widget(size_hint_x=1))
         action_col = BoxLayout(orientation="vertical", size_hint=(None, None), size=(dp(112), dp(58)), spacing=dp(4), pos_hint={"center_y": 0.5})
-        self.refresh_button = TechButton(text="FRISSÍTÉS", variant="outline", width=dp(112), height=dp(28))
+        self.refresh_button = TechButton(text="REFRESH", variant="outline", width=dp(112), height=dp(28))
         self.refresh_button.bind(on_release=lambda _b: App.get_running_app().refresh_current())
-        self.system_button = TechButton(text="DIAGNOSZTIKA", variant="quiet", width=dp(112), height=dp(26))
+        self.system_button = TechButton(text="DIAGNOSTICS", variant="quiet", width=dp(112), height=dp(26))
         self.system_button.bind(on_release=lambda _b: App.get_running_app().go_system())
         action_col.add_widget(self.refresh_button)
         action_col.add_widget(self.system_button)
@@ -374,10 +374,10 @@ class ArchiveScreen(Screen):
         self.root.add_widget(header)
 
         search_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(42), spacing=dp(6))
-        self.search = SearchInput(size_hint_x=1, hint="KERESÉS — ID, CÍM, TARTALOM, class:KETER, series:II")
+        self.search = SearchInput(size_hint_x=1, hint="SEARCH — ID, TITLE, CONTENT, class:KETER, series:II")
         self.search.text_input.bind(text=self._on_query_changed)
         search_row.add_widget(self.search)
-        self.clear_button = TechButton(text="TÖRLÉS", variant="quiet", width=dp(67), height=dp(42))
+        self.clear_button = TechButton(text="CLEAR", variant="quiet", width=dp(67), height=dp(42))
         self.clear_button.bind(on_release=lambda _b: self.clear_search())
         self.sort_button = TechButton(text="ID ↑", variant="outline", width=dp(74), height=dp(42))
         self.sort_button.bind(on_release=lambda _b: self._toggle_sort())
@@ -386,7 +386,7 @@ class ArchiveScreen(Screen):
         self.root.add_widget(search_row)
 
         chips_wrap = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(28), spacing=dp(8))
-        chips_wrap.add_widget(make_label("OSZTÁLY", size=7.2, color=t.FAINT, bold=True, width=dp(58), size_hint_x=None))
+        chips_wrap.add_widget(make_label("CLASS", size=7.2, color=t.FAINT, bold=True, width=dp(58), size_hint_x=None))
         self.chips_scroll = ScrollView(
             size_hint=(1, 1),
             do_scroll_x=True,
@@ -419,7 +419,7 @@ class ArchiveScreen(Screen):
         list_content = ClipBox(size_hint=(1, 1))
         list_content.add_widget(self.rv)
         self.empty = Label(
-            text="NINCS TALÁLAT\n\nA lekérdezés nem adott vissza egyetlen dossziét sem.\nPróbáld törölni a szűrőket, vagy más kulcsszót használni.",
+            text="NO RESULTS\n\nThe query returned no dossiers.\nTry clearing filters or using another keyword.",
             font_name=t.FONT_MONO,
             font_size=sp(10),
             color=t.hexc(t.FAINT),
@@ -434,7 +434,7 @@ class ArchiveScreen(Screen):
         list_content.add_widget(self.empty)
         list_panel.add_widget(list_content)
         self.list_footer = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(24), padding=(dp(12), 0), spacing=dp(8))
-        self.result_label = make_label("MEGJELENÍTVE: 0 / 0", size=7.2, color=t.FAINT, bold=True, pos_hint={"center_y": 0.5})
+        self.result_label = make_label("DISPLAYED: 0 / 0", size=7.2, color=t.FAINT, bold=True, pos_hint={"center_y": 0.5})
         self.timing_label = make_label("", size=7.2, color=t.FAINT, pos_hint={"center_y": 0.5})
         self.list_footer.add_widget(self.result_label)
         self.list_footer.add_widget(Widget(size_hint_x=1))
@@ -445,7 +445,7 @@ class ArchiveScreen(Screen):
         self.root.add_widget(list_panel)
 
         self._key_hint = make_label(
-            "CTRL+F KERESÉS   ·   CTRL+R VÉLETLEN DOSSZIÉ   ·   ESC VISSZA   ·   F1 SÚGÓ",
+            "CTRL+F SEARCH   ·   CTRL+R RANDOM DOSSIER   ·   ESC BACK   ·   F1 HELP",
             size=6.8,
             color=t.FAINT,
         )
@@ -506,8 +506,8 @@ class ArchiveScreen(Screen):
         self.entries = entries
         self.entry_map = {entry.uid: entry for entry in entries}
         self.section_title.text = section.name.upper()
-        self.kicker.text = f"ADATBÁZIS // {section.code} // {len(entries):,} REKORD".replace(",", " ")
-        self.total_label.text = f"{len(entries):,} BEJEGYZÉS".replace(",", " ")
+        self.kicker.text = f"DATABASE // {section.code} // {len(entries):,} RECORDS".replace(",", " ")
+        self.total_label.text = f"{len(entries):,} ENTRIES".replace(",", " ")
         self.class_filter = ""
         self.search.text_input.text = ""
         self._build_chips()
@@ -515,7 +515,7 @@ class ArchiveScreen(Screen):
 
     def _build_chips(self) -> None:
         counts = Counter(entry.object_class for entry in self.entries)
-        self._chip_specs = [("MIND", len(self.entries), t.INK)] + [
+        self._chip_specs = [("ALL", len(self.entries), t.INK)] + [
             (name, count, t.class_color(name)) for name, count in counts.most_common(10)
         ]
         self._sync_chips()
@@ -524,9 +524,9 @@ class ArchiveScreen(Screen):
         self.chips_box.clear_widgets()
         chips = []
         for name, count, color in getattr(self, "_chip_specs", []):
-            active = (name == "MIND" and not self.class_filter) or (name == self.class_filter)
+            active = (name == "ALL" and not self.class_filter) or (name == self.class_filter)
             chip = ClassChip(label=name, count=count, chip_color=color, active=active)
-            chip.bind(on_release=lambda _chip, value=name: self._set_class_filter("" if value == "MIND" else value))
+            chip.bind(on_release=lambda _chip, value=name: self._set_class_filter("" if value == "ALL" else value))
             self.chips_box.add_widget(chip)
             chips.append(chip)
         self.chips_box.width = sum(chip.width + dp(6) for chip in chips)
@@ -582,10 +582,10 @@ class ArchiveScreen(Screen):
         self._last_elapsed = (time.perf_counter() - started) * 1000
         self.rv.data = rows
         self._filter_events = len(rows)
-        self.empty.text = "NINCS TALÁLAT\n\nA lekérdezés nem adott vissza egyetlen dossziét sem.\nPróbáld törölni a szűrőket, vagy más kulcsszót használni."
+        self.empty.text = "NO RESULTS\n\nThe query returned no dossiers.\nTry clearing filters or using another keyword."
         self.empty.opacity = 1 if not rows else 0
-        self.result_label.text = f"MEGJELENÍTVE: {len(rows):,} / {len(self.entries):,}".replace(",", " ")
-        self.timing_label.text = f"LEKÉRDEZÉS {self._last_elapsed:.1f} ms  ·  RENDEZÉS {'ID ↓' if self.descending else 'ID ↑'}"
+        self.result_label.text = f"DISPLAYED: {len(rows):,} / {len(self.entries):,}".replace(",", " ")
+        self.timing_label.text = f"QUERY {self._last_elapsed:.1f} ms  ·  SORT {'ID ↓' if self.descending else 'ID ↑'}"
         self.progress.value = (len(rows) / len(self.entries)) if self.entries else 0.0
         if rows:
             self.rv.scroll_y = 1.0
@@ -604,17 +604,17 @@ class DossierScreen(Screen):
         self.add_widget(self.root)
 
         top = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(38), spacing=dp(6))
-        self.back_button = TechButton(text="‹  ARCHÍVUM", variant="outline", width=dp(104), height=dp(30))
+        self.back_button = TechButton(text="‹  ARCHIVE", variant="outline", width=dp(104), height=dp(30))
         self.back_button.pos_hint = {"center_y": 0.5}
         self.back_button.bind(on_release=lambda _b: App.get_running_app().go_archive())
-        self.crumb = make_label("ADATBÁZIS / SCP / —", size=7.2, color=t.FAINT, bold=True)
-        self.lang_button = TechButton(text="NYELV: HU", variant="quiet", width=dp(92), height=dp(30))
+        self.crumb = make_label("DATABASE / SCP / —", size=7.2, color=t.FAINT, bold=True)
+        self.lang_button = TechButton(text="LANG: EN", variant="quiet", width=dp(92), height=dp(30))
         self.lang_button.pos_hint = {"center_y": 0.5}
         self.lang_button.bind(on_release=lambda _b: App.get_running_app().toggle_language())
-        self.redact_button = TechButton(text="REDAKCIÓ: KI", variant="quiet", width=dp(116), height=dp(30))
+        self.redact_button = TechButton(text="REDACT: OFF", variant="quiet", width=dp(116), height=dp(30))
         self.redact_button.pos_hint = {"center_y": 0.5}
         self.redact_button.bind(on_release=lambda _b: App.get_running_app().toggle_redaction())
-        self.copy_button = TechButton(text="MÁSOLÁS", variant="quiet", width=dp(76), height=dp(30))
+        self.copy_button = TechButton(text="COPY", variant="quiet", width=dp(76), height=dp(30))
         self.copy_button.pos_hint = {"center_y": 0.5}
         self.copy_button.bind(on_release=lambda _b: App.get_running_app().copy_current())
         self.inventory_button = TechButton(text="INVENTORY+", variant="outline", width=dp(94), height=dp(30))
@@ -656,34 +656,34 @@ class DossierScreen(Screen):
     def refresh_state(self) -> None:
         app = App.get_running_app()
         if app:
-            self.lang_button.text = f"NYELV: {app.language}"
-            self.redact_button.text = "REDAKCIÓ: BE" if app.redaction else "REDAKCIÓ: KI"
+            self.lang_button.text = f"LANG: {app.language}"
+            self.redact_button.text = "REDACT: ON" if app.redaction else "REDACT: OFF"
         if self.entry:
             self._rebuild()
 
     def _rebuild(self) -> None:
         app = App.get_running_app()
-        lang = app.language if app else "HU"
+        lang = app.language if app else "EN"
         entry = self.entry
         if not entry:
             return
-        self.crumb.text = f"ADATBÁZIS / {SECTION_BY_KEY[entry.section_key].code} / {entry.code}"
+        self.crumb.text = f"DATABASE / {SECTION_BY_KEY[entry.section_key].code} / {entry.code}"
         self.content.clear_widgets()
         header = DocHeader(entry, lang)
         self.content.add_widget(header)
         meta = list(entry.meta)
         if app and app.redaction:
             redacted = {
-                "Telephely": "██████ / ██",
-                "Engedély": "█. SZINT",
-                "Ellenőrzőösszeg": "████ ████ ████ ████",
-                "Frissítve": "████-██-██",
-                "Kockázat": "█ / █",
+                "Site": "██████ / ██",
+                "Clearance": "█. LEVEL",
+                "Checksum": "████ ████ ████ ████",
+                "Updated": "████-██-██",
+                "Risk": "█ / █",
             }
             meta = [(label, redacted.get(label, value)) for label, value in meta]
         self.content.add_widget(MetaGrid(meta))
         intro = TechPanel(size_hint_y=None, padding=(dp(18), dp(15)), spacing=dp(7), accent_color=t.hexc(t.RED))
-        intro.add_widget(_panel_header("00", "DOKUMENTÁCIÓ / BEVEZETŐ"))
+        intro.add_widget(_panel_header("00", "DOCUMENTATION / INTRODUCTION"))
         intro.add_widget(
             AutoLabel(
                 text=entry.intro(lang) or entry.summary,
@@ -732,9 +732,9 @@ class ActiveDocPanel(TechPanel):
         kwargs.setdefault("padding", (dp(12), dp(8)))
         kwargs.setdefault("spacing", dp(2))
         super().__init__(**kwargs)
-        self.add_widget(make_label("AKTÍV DOSSZIÉ", size=7.0, color=t.FAINT, bold=True))
+        self.add_widget(make_label("ACTIVE DOSSIER", size=7.0, color=t.FAINT, bold=True))
         self.code_label = make_label("—", size=10.5, color=t.RED_BRIGHT, bold=True)
-        self.title_label = make_label("Nincs megnyitott dokumentum.", size=7.8, color=t.MUTED, shorten=True)
+        self.title_label = make_label("No document open.", size=7.8, color=t.MUTED, shorten=True)
         self.add_widget(self.code_label)
         self.add_widget(self.title_label)
 
@@ -757,29 +757,29 @@ class RightRail(BoxLayout):
 
         status = TechPanel(size_hint_y=None, height=dp(232), padding=(dp(12), dp(10)), spacing=dp(6))
         head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(18), spacing=dp(6))
-        head.add_widget(make_label("MEGFIGYELŐ", size=8, color=t.INK, bold=True, size_hint_x=1))
+        head.add_widget(make_label("MONITOR", size=8, color=t.INK, bold=True, size_hint_x=1))
         dot = StatusDot(size=(dp(8), dp(8)))
         head.add_widget(dot)
-        head.add_widget(make_label("ÉLŐ", size=7.2, color=t.GREEN, bold=True))
+        head.add_widget(make_label("LIVE", size=7.2, color=t.GREEN, bold=True))
         status.add_widget(head)
-        status.add_widget(MetricBlock("FENYEGETÉS", "MÉRSÉKELT", 0.62, t.RED_BRIGHT))
-        status.add_widget(MetricBlock("TÁROLÁSI INTEGRITÁS", "99.982%", 0.998, t.GREEN))
-        status.add_widget(MetricBlock("MEMETIKUS TERHELÉS", "41.2%", 0.412, t.AMBER))
+        status.add_widget(MetricBlock("THREAT", "MODERATE", 0.62, t.RED_BRIGHT))
+        status.add_widget(MetricBlock("STORAGE INTEGRITY", "99.982%", 0.998, t.GREEN))
+        status.add_widget(MetricBlock("MEMETIC LOAD", "41.2%", 0.412, t.AMBER))
         status.add_widget(Oscilloscope(height=dp(54), signature=[0.4, 0.7, 0.5, 0.8, 0.55, 0.35, 0.7, 0.45]))
         status.add_widget(
-            make_label("CSATORNA 07  ·  41.4036°N 2.1744°E  ·  AES-256", size=6.4, color=t.FAINT)
+            make_label("CHANNEL 07  ·  41.4036°N 2.1744°E  ·  AES-256", size=6.4, color=t.FAINT)
         )
         self.add_widget(status)
 
         radar_panel = TechPanel(size_hint_y=None, height=dp(260), padding=(dp(10), dp(8)), spacing=dp(3))
         radar_head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(16), spacing=dp(4))
-        radar_head.add_widget(make_label("SZEKTORRADAR", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
+        radar_head.add_widget(make_label("SECTOR RADAR", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
         radar_head.add_widget(make_label("0.8s", size=6.4, color=t.FAINT))
         radar_panel.add_widget(radar_head)
         radar = Radar(size=(dp(206), dp(206)), size_hint=(None, None))
         radar.pos_hint = {"center_x": 0.5}
         radar_panel.add_widget(radar)
-        radar_panel.add_widget(make_label("13 KONTAKT  /  SZEKTOR 04–11", size=6.4, color=t.FAINT, halign="center"))
+        radar_panel.add_widget(make_label("13 CONTACTS  /  SECTOR 04–11", size=6.4, color=t.FAINT, halign="center"))
         self.add_widget(radar_panel)
 
         self.active = ActiveDocPanel()
@@ -787,7 +787,7 @@ class RightRail(BoxLayout):
 
         log_panel = TechPanel(size_hint_y=1, padding=(dp(10), dp(8)), spacing=dp(3))
         log_head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(16), spacing=dp(4))
-        log_head.add_widget(make_label("RENDSZERNAPLÓ", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
+        log_head.add_widget(make_label("SYSTEM LOG", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
         log_head.add_widget(make_label("LIVE", size=6.4, color=t.GREEN, bold=True))
         log_panel.add_widget(log_head)
         self.log_scroll = ScrollView(
@@ -804,11 +804,11 @@ class RightRail(BoxLayout):
         self.add_widget(log_panel)
 
         quick = TechPanel(size_hint_y=None, height=dp(68), padding=(dp(10), dp(7)), spacing=dp(4))
-        quick.add_widget(make_label("MŰVELETI PARANCSOK", size=6.8, color=t.FAINT, bold=True))
+        quick.add_widget(make_label("OPERATIONAL COMMANDS", size=6.8, color=t.FAINT, bold=True))
         row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(27), spacing=dp(5))
-        random_button = TechButton(text="VÉLETLEN", variant="primary", width=dp(122), height=dp(27))
+        random_button = TechButton(text="RANDOM", variant="primary", width=dp(122), height=dp(27))
         random_button.bind(on_release=lambda _b: App.get_running_app().random_entry())
-        next_button = TechButton(text="KÖVETKEZŐ", variant="outline", width=dp(122), height=dp(27))
+        next_button = TechButton(text="NEXT", variant="outline", width=dp(122), height=dp(27))
         next_button.bind(on_release=lambda _b: App.get_running_app().next_entry())
         row.add_widget(random_button)
         row.add_widget(next_button)
@@ -838,13 +838,13 @@ class LeftRail(TechPanel):
         brand_row.add_widget(ScpLogo(size=(dp(28), dp(28))))
         text_col = BoxLayout(orientation="vertical", spacing=0)
         text_col.add_widget(make_label("SCP", size=20, color=t.INK, bold=True, height=dp(24)))
-        text_col.add_widget(make_label("ENTITÁS//TERMINÁL", size=6.6, color=t.RED_BRIGHT, bold=True))
+        text_col.add_widget(make_label("ENTITY // TERMINAL", size=6.6, color=t.RED_BRIGHT, bold=True))
         brand_row.add_widget(text_col)
         self.add_widget(brand_row)
         self.add_widget(Divider(color=t.hexc(t.LINE_STRONG), height=dp(1)))
 
         header = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(17), spacing=dp(4))
-        header.add_widget(make_label("SZAKTÁR", size=7.3, color=t.FAINT, bold=True, size_hint_x=1))
+        header.add_widget(make_label("ARCHIVE", size=7.3, color=t.FAINT, bold=True, size_hint_x=1))
         header.add_widget(make_label(f"{TOTAL_RECORDS:,}".replace(",", " "), size=7.0, color=t.GOLD, bold=True))
         self.add_widget(header)
 
@@ -864,7 +864,7 @@ class LeftRail(TechPanel):
                 group_label = make_label(
                     current_group,
                     size=6.5,
-                    color=t.RED_BRIGHT if current_group == "MAG" else t.FAINT,
+                    color=t.RED_BRIGHT if current_group == "CORE" else t.FAINT,
                     bold=True,
                     size_hint_y=None,
                     height=dp(20),
@@ -889,20 +889,20 @@ class LeftRail(TechPanel):
 
         access = BoxLayout(orientation="vertical", size_hint_y=None, height=dp(94), spacing=dp(3))
         access_head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(16), spacing=dp(4))
-        access_head.add_widget(make_label("HOZZÁFÉRÉSI SZINT", size=6.8, color=t.FAINT, bold=True, size_hint_x=1))
+        access_head.add_widget(make_label("ACCESS LEVEL", size=6.8, color=t.FAINT, bold=True, size_hint_x=1))
         access_head.add_widget(make_label("O5-LINK", size=6.6, color=t.RED_BRIGHT, bold=True, size_hint_x=None, width=dp(48), halign="right"))
         access.add_widget(access_head)
         level_row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(29), spacing=dp(6))
         level_row.add_widget(make_label("04", size=25, color=t.RED_BRIGHT, bold=True, width=dp(42), size_hint_x=None))
         level_col = BoxLayout(orientation="vertical", spacing=0)
         level_col.add_widget(make_label("MEGADVA", size=6.5, color=t.FAINT, bold=True))
-        level_col.add_widget(make_label("O-7741 / M. HÍRNÖK", size=6.8, color=t.INK_SOFT))
+        level_col.add_widget(make_label("O-7741 / M. HERALD", size=6.8, color=t.INK_SOFT))
         level_row.add_widget(level_col)
         access.add_widget(level_row)
         access.add_widget(SegmentGauge(value=0.8, segments=18, height=dp(5), color=t.hexc(t.RED)))
         for text, color in (
-            ("MEMETIKUS SZŰRŐ · BE", t.GREEN),
-            ("MENTÁLIS KARANTÉN · NINCS", t.FAINT),
+            ("MEMETIC FILTER · ON", t.GREEN),
+            ("MENTAL QUARANTINE · NONE", t.FAINT),
         ):
             row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(13), spacing=dp(4))
             row.add_widget(make_label(text, size=6.2, color=color, size_hint_x=1, shorten=True, height=dp(13)))
@@ -960,10 +960,10 @@ class SystemScreen(Screen):
         self.add_widget(root)
         top = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(58), spacing=dp(8))
         titles = BoxLayout(orientation="vertical", spacing=0)
-        titles.add_widget(make_label("BELSŐ RENDSZER // DIAGNOSZTIKA", size=7.2, color=t.RED_BRIGHT, bold=True))
+        titles.add_widget(make_label("INTERNAL SYSTEM // DIAGNOSTICS", size=7.2, color=t.RED_BRIGHT, bold=True))
         titles.add_widget(
             Label(
-                text="MEGFIGYELŐ ÁLLOMÁS",
+                text="MONITORING STATION",
                 font_name=t.FONT_DISPLAY,
                 font_size=sp(27),
                 color=t.hexc(t.INK),
@@ -975,36 +975,36 @@ class SystemScreen(Screen):
         )
         top.add_widget(titles)
         top.add_widget(Widget(size_hint_x=1))
-        self.diag_button = TechButton(text="DIAGNOSZTIKA", variant="primary", width=dp(116), height=dp(30))
+        self.diag_button = TechButton(text="DIAGNOSTICS", variant="primary", width=dp(116), height=dp(30))
         self.diag_button.bind(on_release=lambda _b: self._run_diagnostics())
         top.add_widget(self.diag_button)
         root.add_widget(top)
 
         stats = GridLayout(cols=4, size_hint_y=None, height=dp(90), spacing=dp(8))
-        stats.add_widget(StatCard("AKTÍV BEJEGYZÉS", f"{TOTAL_RECORDS:,}".replace(",", " "), "MINDEN SZEKCIÓ", t.INK))
-        stats.add_widget(StatCard("TÁROLÁSI INTEGRITÁS", "99.982%", "ELŐZŐ NAP: 99.979%", t.GREEN))
-        stats.add_widget(StatCard("NYITOTT INCIDENS", "03", "FIGYELMEZTETÉSI SZINT: 2", t.RED_BRIGHT))
-        stats.add_widget(StatCard("AKTÍV OPERÁTOR", "12", "O5-LINK CSATORNA", t.GOLD))
+        stats.add_widget(StatCard("ACTIVE ENTRIES", f"{TOTAL_RECORDS:,}".replace(",", " "), "ALL SECTIONS", t.INK))
+        stats.add_widget(StatCard("STORAGE INTEGRITY", "99.982%", "PREVIOUS DAY: 99.979%", t.GREEN))
+        stats.add_widget(StatCard("OPEN INCIDENTS", "03", "ALERT LEVEL: 2", t.RED_BRIGHT))
+        stats.add_widget(StatCard("ACTIVE OPERATORS", "12", "O5-LINK CHANNEL", t.GOLD))
         root.add_widget(stats)
 
         middle = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(268), spacing=dp(9))
         scope_panel = TechPanel(padding=(dp(12), dp(10)), spacing=dp(7))
         scope_head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(17), spacing=dp(4))
-        scope_head.add_widget(make_label("ANOMÁLIA-FREKVENCIA", size=7.4, color=t.MUTED, bold=True, size_hint_x=1))
-        scope_head.add_widget(make_label("ÉLŐ / 24 FPS", size=6.6, color=t.GREEN, bold=True))
+        scope_head.add_widget(make_label("ANOMALY FREQUENCY", size=7.4, color=t.MUTED, bold=True, size_hint_x=1))
+        scope_head.add_widget(make_label("LIVE / 24 FPS", size=6.6, color=t.GREEN, bold=True))
         scope_panel.add_widget(scope_head)
         scope_panel.add_widget(Oscilloscope(height=dp(110), signature=[0.4, 0.75, 0.55, 0.8, 0.4, 0.7, 0.3, 0.62]))
         metrics = GridLayout(cols=3, size_hint_y=None, height=dp(50), spacing=dp(8))
         for caption, value, ratio, color in (
-            ("JEL/ZAJ", "38.4 dB", 0.72, t.GREEN),
-            ("SZINKRON", "0.004 ms", 0.91, t.GREEN),
-            ("DEKOHERENCIA", "12.6%", 0.126, t.AMBER),
+            ("SIGNAL/NOISE", "38.4 dB", 0.72, t.GREEN),
+            ("SYNC", "0.004 ms", 0.91, t.GREEN),
+            ("DECOHERENCE", "12.6%", 0.126, t.AMBER),
         ):
             metrics.add_widget(MetricBlock(caption, value, ratio, color, height=dp(44)))
         scope_panel.add_widget(metrics)
         scope_panel.add_widget(
             make_label(
-                "A 0x4F típusú memetikus interferencia a 3. szektorból érkezik. A jel periodikus, nem adaptív.",
+                "Type 0x4F memetic interference is arriving from sector 3. The signal is periodic, not adaptive.",
                 size=7.6,
                 color=t.FAINT,
             )
@@ -1014,19 +1014,19 @@ class SystemScreen(Screen):
 
         radar_panel = TechPanel(size_hint_x=None, width=dp(290), padding=(dp(10), dp(8)), spacing=dp(3))
         radar_head = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(16), spacing=dp(4))
-        radar_head.add_widget(make_label("SZEKTORRADAR / NAGY", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
+        radar_head.add_widget(make_label("SECTOR RADAR / LARGE", size=7.2, color=t.MUTED, bold=True, size_hint_x=1))
         radar_head.add_widget(make_label("0.8s", size=6.4, color=t.FAINT))
         radar_panel.add_widget(radar_head)
         radar = Radar(size=(dp(230), dp(230)), size_hint=(None, None))
         radar.pos_hint = {"center_x": 0.5}
         radar_panel.add_widget(radar)
-        radar_panel.add_widget(make_label("KONTAKT: 13  ·  ISMERETLEN: 02", size=6.4, color=t.FAINT, halign="center"))
+        radar_panel.add_widget(make_label("CONTACTS: 13  ·  UNKNOWN: 02", size=6.4, color=t.FAINT, halign="center"))
         middle.add_widget(radar_panel)
         root.add_widget(middle)
 
         bottom = BoxLayout(orientation="horizontal", size_hint_y=1, spacing=dp(9))
         sectors = TechPanel(padding=(dp(12), dp(9)), spacing=dp(4))
-        sectors.add_widget(_panel_header("▦", "SZEKTOR-KIHASZNÁLTSÁG"))
+        sectors.add_widget(_panel_header("▦", "SECTOR UTILIZATION"))
         max_count = max(section.count for section in SECTIONS)
         for section in SECTIONS[:9]:
             row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(20), spacing=dp(6))
@@ -1035,15 +1035,15 @@ class SystemScreen(Screen):
             row.add_widget(
                 make_label(f"{section.count:,}".replace(",", " "), size=7.0, color=t.FAINT, halign="right", width=dp(54), size_hint_x=None)
             )
-            bar = HBar(section.count / max_count, t.class_color("SAFE" if section.group == "MAG" else "EUCLID"))
+            bar = HBar(section.count / max_count, t.class_color("SAFE" if section.group == "CORE" else "EUCLID"))
             row.add_widget(bar)
             sectors.add_widget(row)
-        sectors.add_widget(make_label("A sávok a helyi JSON-archívum rekordszámát jelzik, nem valós idejű terhelést.", size=6.4, color=t.FAINT))
+        sectors.add_widget(make_label("Bars indicate local JSON archive record counts, not real-time load.", size=6.4, color=t.FAINT))
         sectors.add_widget(Widget(size_hint_y=1))
         bottom.add_widget(sectors)
 
         logs = TechPanel(size_hint_x=None, width=dp(332), padding=(dp(10), dp(9)), spacing=dp(4))
-        logs.add_widget(_panel_header("≋", "RENDSZERNAPLÓ", color=t.GREEN))
+        logs.add_widget(_panel_header("≋", "SYSTEM LOG", color=t.GREEN))
         self.feed = LogFeed(size_hint_y=None)
         self.feed.bind(minimum_height=self.feed.setter("height"))
         log_scroll = ScrollView(size_hint=(1, 1), bar_width=dp(2), bar_color=t.hexc(t.RED, 0.4))
@@ -1057,22 +1057,22 @@ class SystemScreen(Screen):
 
     def _seed_logs(self) -> None:
         for message, tone in (
-            ("Operátor bejelentkezve: O-7741 / 4. szint", "ok"),
-            ("Főarchívum index betöltve: 3 000 dosszié", "info"),
-            ("SZEKTOR-04 memetikus szűrő kalibrálva", "info"),
-            ("FIGYELEM: ismeretlen glyph-mintázat a 07-es csatornán", "warn"),
-            ("Automatikus biztonsági mentés kész (04:12)", "ok"),
+            ("Operator signed in: O-7741 / level 4", "ok"),
+            ("Main archive index loaded: 3 000 dossiers", "info"),
+            ("SECTOR-04 memetic filter calibrated", "info"),
+            ("WARNING: unknown glyph pattern on channel 07", "warn"),
+            ("Automatic backup complete (04:12)", "ok"),
         ):
             self.feed.add(message, tone)
 
     def _run_diagnostics(self) -> None:
         app = App.get_running_app()
         messages = [
-            ("Diagnosztika indítva", "info"),
-            ("Tárolási integritás: 99.982% — megfelelő", "ok"),
-            ("Memetikus szűrő: 41.2% terhelés — stabil", "ok"),
-            ("Anomália-aláírás újraszámolva: 3000/3000", "info"),
-            (f"Jelentés kész: {datetime.now().strftime('%H:%M:%S')}", "ok"),
+            ("Diagnostics started", "info"),
+            ("Storage integrity: 99.982% — nominal", "ok"),
+            ("Memetic filter: 41.2% load — stable", "ok"),
+            ("Anomaly signature recalculated: 3000/3000", "info"),
+            (f"Report ready: {datetime.now().strftime('%H:%M:%S')}", "ok"),
         ]
         for message, tone in messages:
             self.feed.add(message, tone)
@@ -1080,4 +1080,4 @@ class SystemScreen(Screen):
                 app.log(message, tone)
         self.log_scroll.scroll_y = 0
         if app:
-            app.toast("DIAGNOSZTIKA LEFUTOTT — MINDEN RENDSZER STABIL", "ok")
+            app.toast("DIAGNOSTICS COMPLETE — ALL SYSTEMS STABLE", "ok")

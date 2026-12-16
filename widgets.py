@@ -667,7 +667,7 @@ class Pill(BoxLayout):
 
 
 class SearchInput(BoxLayout):
-    hint = StringProperty("KERESÉS…")
+    hint = StringProperty("SEARCH…")
 
     def __init__(self, **kwargs):
         kwargs.setdefault("size_hint_y", None)
@@ -801,10 +801,10 @@ class ListHeader(BoxLayout):
         super().__init__(orientation="horizontal", **kwargs)
         for text, width, align in (
             ("#", 42, "left"),
-            ("AZONOSÍTÓ", 118, "left"),
-            ("MEGNEVEZÉS", 0, "left"),
-            ("OSZTÁLY", 102, "left"),
-            ("SOROZAT", 96, "right"),
+            ("IDENTIFIER", 118, "left"),
+            ("DESIGNATION", 0, "left"),
+            ("CLASS", 102, "left"),
+            ("SERIES", 96, "right"),
         ):
             label = make_label(text, size=7.5, color=t.FAINT, bold=True, halign=align)
             if width:
@@ -1100,16 +1100,16 @@ class TickerBar(BoxLayout):
         kwargs.setdefault("spacing", dp(10))
         super().__init__(orientation="horizontal", **kwargs)
         self.messages = messages or [
-            "MINDEN TÁROLÓEGYSÉG ZÁRVA",
-            "A 4. SZINTŰ HOZZÁFÉRÉS ENGEDÉLYEZVE",
-            "MEMETIKUS SZŰRŐ: AKTÍV",
+            "ALL STORAGE UNITS SEALED",
+            "LEVEL 4 ACCESS GRANTED",
+            "MEMETIC FILTER: ACTIVE",
         ]
         self._badge_panel = BoxLayout(size_hint=(None, None), size=(dp(68), dp(16)), padding=0, pos_hint={"center_y": 0.5})
         with self._badge_panel.canvas.before:
             self._badge_c = Color(*t.hexc(t.RED))
             self._badge_rect = Rectangle(pos=self._badge_panel.pos, size=self._badge_panel.size)
         self._badge_panel.bind(pos=self._sync_badge, size=self._sync_badge)
-        self._badge = make_label("FIGYELEM", size=7.5, color=t.BG, bold=True, size_hint=(1, 1), halign="center")
+        self._badge = make_label("ALERT", size=7.5, color=t.BG, bold=True, size_hint=(1, 1), halign="center")
         self._badge_panel.add_widget(self._badge)
         self._message = make_label(self.messages[0], size=8.2, color=t.INK_SOFT)
         self._message.pos_hint = {"center_y": 0.5}

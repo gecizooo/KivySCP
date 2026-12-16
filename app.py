@@ -1,10 +1,10 @@
-"""SCP // ENTITÁSARCHÍVUM — Kivy asztali terminál.
+"""SCP // ENTITY ARCHIVE — Kivy desktop terminal.
 
-Indítás:
+Run:
     python3 app.py
 
-A program az ../scp-entitas-archivum/data mappából olvassa a JSON-adatokat.
-Ha az archívum nincs meg, néhány beépített mintával is elindul.
+The program reads JSON data from ../scp-entitas-archivum/data.
+If the archive is missing, it starts with a few built-in samples.
 """
 
 from __future__ import annotations
@@ -78,7 +78,7 @@ START_SCREEN = _arg_value("--screen", "archive") or "archive"
 START_CODE = _arg_value("--detail")
 SECTION_KEY = _arg_value("--section", "SCP") or "SCP"
 NO_ACCESS_OVERLAY = "--no-access" in CLI_ARGS
-START_LANGUAGE = "EN" if "--english" in CLI_ARGS else "HU"
+START_LANGUAGE = "HU" if "--hungarian" in CLI_ARGS else "EN"
 START_REDACTION = "--redact" in CLI_ARGS
 SHOT_DELAY = float(_arg_value("--shot-delay", "4.0") or "4.0")
 SCROLL_BOTTOM = "--bottom" in CLI_ARGS
@@ -119,7 +119,7 @@ class TerminalHeader(BoxLayout):
             )
         )
         brand_text.add_widget(
-            make_label("FOUNDATION // ENTITÁSARCHÍVUM", size=6.3, color=t.RED_BRIGHT, bold=True, height=dp(11))
+            make_label("FOUNDATION // ENTITY ARCHIVE", size=6.3, color=t.RED_BRIGHT, bold=True, height=dp(11))
         )
         brand.add_widget(brand_text)
         self.add_widget(brand)
@@ -136,7 +136,7 @@ class TerminalHeader(BoxLayout):
             pos_hint={"center_y": 0.5},
         )
         self.nav_buttons: dict[str, TechButton] = {}
-        for key, label in (("archive", "ARCHÍVUM"), ("dossier", "DOSSZIÉ"), ("inventory", "INVENTORY"), ("system", "RENDSZER")):
+        for key, label in (("archive", "ARCHIVE"), ("dossier", "DOSSIER"), ("inventory", "INVENTORY"), ("system", "SYSTEM")):
             button = TechButton(text=label, variant="nav", width=dp(96), height=dp(34))
             button.bind(on_release=lambda _b, screen=key: app.navigate(screen))
             nav.add_widget(button)
@@ -225,11 +225,11 @@ class TerminalFooter(BoxLayout):
 
         self.ticker = TickerBar(
             messages=[
-                "MINDEN TÁROLÓEGYSÉG ZÁRVA",
-                "A 4. SZINTŰ HOZZÁFÉRÉS ENGEDÉLYEZVE",
-                "MEMETIKUS SZŰRŐ: AKTÍV",
-                "ÚJ BEJEGYZÉS ÉRKEZETT A 07-ES CSATORNÁN",
-                "NE OSZD MEG A DOSSZIÉ TARTALMÁT",
+                "ALL STORAGE UNITS SEALED",
+                "LEVEL 4 ACCESS GRANTED",
+                "MEMETIC FILTER: ACTIVE",
+                "NEW ENTRY ARRIVED ON CHANNEL 07",
+                "DO NOT SHARE DOSSIER CONTENTS",
             ],
             size_hint_x=1,
         )
@@ -253,7 +253,7 @@ class TerminalFooter(BoxLayout):
 
 
 class ScpTerminalApp(App):
-    title = "SCP // ENTITÁSARCHÍVUM — Kivy terminál"
+    title = "SCP // ENTITY ARCHIVE — Kivy Terminal"
     icon = str(BASE_DIR / "assets" / "icon.png")
 
     def build(self):
@@ -360,7 +360,7 @@ class ScpTerminalApp(App):
             if self.current_entry:
                 self.show_dossier()
             else:
-                self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+                self.toast("NO DOSSIER OPEN", "warn")
         elif screen == "inventory":
             self.go_inventory()
         elif screen == "system":
@@ -393,7 +393,7 @@ class ScpTerminalApp(App):
 
     def add_current_to_inventory(self) -> None:
         if not self.current_entry:
-            self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+            self.toast("NO DOSSIER OPEN", "warn")
             return
         self.inventory.add_entry(self.current_entry, 1, announce=True, persist=True)
 
@@ -407,9 +407,9 @@ class ScpTerminalApp(App):
         if cached is not None:
             self._apply_section(section, cached)
             return
-        self.archive.empty.text = f"{section.code} BETÖLTÉSE…\n\nAz adatbázis-index olvasása folyamatban."
+        self.archive.empty.text = f"{section.code} LOADING…\n\nReading database index."
         self.archive.empty.opacity = 1
-        self.archive.result_label.text = "BETÖLTÉS…"
+        self.archive.result_label.text = "LOADING…"
         Clock.schedule_once(lambda _dt: self._load_section_async(key), 0.04)
 
     def _load_section_async(self, key: str) -> None:
@@ -418,20 +418,20 @@ class ScpTerminalApp(App):
         self._apply_section(section, entries)
         if self.store.error:
             self.toast(self.store.error[:90], "crit")
-            self.log("Adatbázis hiba: " + self.store.error[:70], "crit")
+            self.log("Database error: " + self.store.error[:70], "crit")
 
     def _apply_section(self, section, entries) -> None:
         self.entries = entries
         self.current_section_key = section.key
         self.archive.set_section(section, entries)
         self.left_rail.set_active(section.key)
-        self.log(f"{section.code}: {len(entries)} bejegyzés betöltve", "ok")
+        self.log(f"{section.code}: {len(entries)} entries loaded", "ok")
 
     def refresh_current(self) -> None:
         self.store.invalidate(self.current_section_key)
         section = SECTION_BY_KEY[self.current_section_key]
-        self.toast("ADATBÁZIS ÚJRATÖLTVE", "ok")
-        self.archive.empty.text = "ÚJRATÖLTÉS…"
+        self.toast("DATABASE RELOADED", "ok")
+        self.archive.empty.text = "RELOADING…"
         self.archive.empty.opacity = 1
         Clock.schedule_once(lambda _dt: self._load_section_async(section.key), 0.04)
 
@@ -507,8 +507,8 @@ class ScpTerminalApp(App):
     def open_code(self, code: str) -> None:
         entry = self._find_entry(code)
         if not entry:
-            self.toast(f"{code} — NEM TALÁLHATÓ A HELYI ARCHÍVUMBAN", "warn")
-            self.log(f"Keresés sikertelen: {code}", "warn")
+            self.toast(f"{code} — NOT FOUND IN LOCAL ARCHIVE", "warn")
+            self.log(f"Lookup failed: {code}", "warn")
             return
         self.open_entry(entry)
 
@@ -526,7 +526,7 @@ class ScpTerminalApp(App):
         if not NO_ACCESS_OVERLAY:
             self._show_access_overlay(entry)
         self.show_dossier()
-        self.log(f"Dosszié megnyitva: {entry.code}", "info")
+        self.log(f"Dossier opened: {entry.code}", "info")
 
     def random_entry(self) -> None:
         if not self.entries:
@@ -548,24 +548,24 @@ class ScpTerminalApp(App):
 
     def copy_current(self) -> None:
         if not self.current_entry:
-            self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+            self.toast("NO DOSSIER OPEN", "warn")
             return
-        text = f"{self.current_entry.code} — {self.current_entry.title}  //  SCP ENTITÁSARCHÍVUM"
+        text = f"{self.current_entry.code} — {self.current_entry.title}  //  SCP ENTITY ARCHIVE"
         Clipboard.copy(text)
-        self.toast("DOSSZIÉ-AZONOSÍTÓ A VÁGÓLAPON", "ok")
-        self.log(f"Vágólapra másolva: {self.current_entry.code}", "ok")
+        self.toast("DOSSIER ID COPIED TO CLIPBOARD", "ok")
+        self.log(f"Copied to clipboard: {self.current_entry.code}", "ok")
 
     def open_html_current(self) -> None:
         if not self.current_entry:
-            self.toast("NINCS MEGNYITOTT DOSSZIÉ", "warn")
+            self.toast("NO DOSSIER OPEN", "warn")
             return
         path = self._html_path(self.current_entry)
         if path and path.exists():
             webbrowser.open(path.as_uri())
             self.log(f"HTML megnyitva: {path.name}", "info")
-            self.toast("HTML DOSSZIÉ MEGNYITVA A BÖNGÉSZŐBEN", "ok")
+            self.toast("HTML DOSSIER OPENED IN BROWSER", "ok")
         else:
-            self.toast("A HTML-VÁLTOZAT NEM TALÁLHATÓ", "warn")
+            self.toast("HTML VERSION NOT FOUND", "warn")
 
     @staticmethod
     def _html_path(entry: Entry) -> Path | None:
@@ -599,14 +599,14 @@ class ScpTerminalApp(App):
     def toggle_language(self) -> None:
         self.language = "EN" if self.language == "HU" else "HU"
         self.dossier.refresh_state()
-        self.toast(f"DOKUMENTUM NYELVE: {self.language}", "ok")
-        self.log(f"Nyelvi kapcsoló: {self.language}", "info")
+        self.toast(f"DOCUMENT LANGUAGE: {self.language}", "ok")
+        self.log(f"Language toggle: {self.language}", "info")
 
     def toggle_redaction(self) -> None:
         self.redaction = not self.redaction
         self.dossier.refresh_state()
-        self.toast("REDAKCIÓ BEKAPCSOLVA" if self.redaction else "REDAKCIÓ KIKAPCSOLVA", "warn" if self.redaction else "ok")
-        self.log("Redakciós réteg " + ("aktiválva" if self.redaction else "kikapcsolva"), "warn" if self.redaction else "info")
+        self.toast("REDACTION ENABLED" if self.redaction else "REDACTION DISABLED", "warn" if self.redaction else "ok")
+        self.log("Redaction layer " + ("enabled" if self.redaction else "disabled"), "warn" if self.redaction else "info")
 
     # ------------------------------------------------------------------ #
     # Overlay-ek
@@ -636,14 +636,14 @@ class ScpTerminalApp(App):
         )
         panel.add_widget(HazardBar(height=dp(4)))
         header = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(18), spacing=dp(6))
-        header.add_widget(make_label("HOZZÁFÉRÉS-ELLENŐRZÉS", size=7.2, color=t.RED_BRIGHT, bold=True, size_hint_x=1))
-        header.add_widget(make_label("4. SZINT", size=7.0, color=t.GOLD, bold=True, size_hint_x=None, width=dp(54), halign="right"))
+        header.add_widget(make_label("ACCESS VERIFICATION", size=7.2, color=t.RED_BRIGHT, bold=True, size_hint_x=1))
+        header.add_widget(make_label("LEVEL 4", size=7.0, color=t.GOLD, bold=True, size_hint_x=None, width=dp(54), halign="right"))
         panel.add_widget(header)
         panel.add_widget(make_label(entry.code, size=22, color=t.INK, bold=True, height=dp(30)))
         panel.add_widget(make_label(f"{entry.title}  //  {entry.object_class}", size=8.4, color=t.MUTED, shorten=True))
         gauge = SegmentGauge(value=0.0, segments=36, height=dp(6), color=t.hexc(t.GREEN))
         panel.add_widget(gauge)
-        panel.add_widget(make_label("TITKOSÍTÁS FELOLDÁSA  ·  NYOMKÖVETÉS: O-7741", size=6.6, color=t.FAINT))
+        panel.add_widget(make_label("DECRYPTING CLEARANCE  ·  TRACE: O-7741", size=6.6, color=t.FAINT))
         overlay.add_widget(panel)
         self._access_overlay = overlay
         overlay.opacity = 0
@@ -731,23 +731,23 @@ class ScpTerminalApp(App):
             auto_dismiss=True,
         )
         panel = TechPanel(padding=(dp(18), dp(15)), spacing=dp(7), accent_color=t.hexc(t.RED))
-        panel.add_widget(make_label("TERMINÁL SÚGÓ / GYORSBILLENTYŰK", size=9, color=t.RED_BRIGHT, bold=True, height=dp(22)))
+        panel.add_widget(make_label("TERMINAL HELP / SHORTCUTS", size=9, color=t.RED_BRIGHT, bold=True, height=dp(22)))
         for key, desc in (
-            ("CTRL+F", "Keresőmező fókuszálása"),
-            ("CTRL+R", "Véletlen dosszié megnyitása"),
-            ("CTRL+L", "Dokumentum nyelve HU / EN"),
-            ("CTRL+D", "Redakciós réteg be/ki"),
-            ("CTRL+I", "Inventory megnyitása"),
-            ("ESC", "Vissza az archívumba"),
-            ("F1", "Ez a súgó"),
-            ("/", "Keresés (ha nem szövegmezőben vagy)"),
-            ("ENTER", "Keresés azonnali futtatása"),
+            ("CTRL+F", "Focus search field"),
+            ("CTRL+R", "Open random dossier"),
+            ("CTRL+L", "Document language HU / EN"),
+            ("CTRL+D", "Toggle redaction layer"),
+            ("CTRL+I", "Open inventory"),
+            ("ESC", "Back to archive"),
+            ("F1", "This help"),
+            ("/", "Search (when not in a text field)"),
+            ("ENTER", "Run search immediately"),
         ):
             row = BoxLayout(orientation="horizontal", size_hint_y=None, height=dp(22), spacing=dp(12))
             row.add_widget(make_label(key, size=8.2, color=t.GOLD, bold=True, width=dp(90), size_hint_x=None))
             row.add_widget(make_label(desc, size=8.4, color=t.INK_SOFT, size_hint_x=1))
             panel.add_widget(row)
-        panel.add_widget(make_label("A terminál fan-made archívum. Nem hivatalos SCP Foundation-kiadvány.", size=6.6, color=t.FAINT))
+        panel.add_widget(make_label("Fan-made archive terminal. Unofficial SCP Foundation publication.", size=6.6, color=t.FAINT))
         modal.add_widget(panel)
         modal.open()
 
@@ -761,10 +761,10 @@ class ScpTerminalApp(App):
 
     def _initial_logs(self) -> None:
         for message, tone in (
-            ("Operátor csatlakoztatva: O-7741 / 4. szint", "ok"),
-            ("SCP // ENTITÁSARCHÍVUM terminál inicializálva", "info"),
-            (f"Főarchívum betöltve: {len(self.entries)} dosszié", "ok"),
-            ("Memetikus szűrő és karantén: AKTÍV", "info"),
+            ("Operator connected: O-7741 / level 4", "ok"),
+            ("SCP // ENTITY ARCHIVE terminal initialized", "info"),
+            (f"Main archive loaded: {len(self.entries)} dossiers", "ok"),
+            ("Memetic filter and quarantine: ACTIVE", "info"),
         ):
             self.log(message, tone)
 
@@ -774,11 +774,11 @@ class ScpTerminalApp(App):
             self._update_clock()
         if self._tick_count % 56 == 0:
             self.log(random.choice((
-                "Rutin integritás-ellenőrzés: 99.982%",
-                "SZEKTOR-04: minden zár stabil",
-                "Anomália-aláírás újraszámolva",
+                "Routine integrity check: 99.982%",
+                "SECTOR-04: all locks stable",
+                "Anomaly signature recalculated",
                 "O5-link ping: 12 ms",
-                "Memetikus szűrő terhelése 41%",
+                "Memetic filter load 41%",
             )), "info")
 
     def _update_clock(self) -> None:
