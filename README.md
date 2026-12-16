@@ -3,14 +3,14 @@
 Overdesigned "containment terminal" Kivy desktop application for the
 `../scp-entitas-archivum` archive. The interface is deliberately dense:
 monospace labels, classification strips, corner markers, radar, barcode,
-technical grid lines, live system log — **30,598 records**, English UI.
+technical grid lines, live system log — **30,648 records**, English UI.
 
 ## Features
 
 - **Main archive and every section** – SCP (3,000), SCP-7K (4,000),
   SCP-DEVIL (5,300), SCP-ITEM (10,000), SCP-SHADOW (2,500, including 1,600
   Nightmares), SCP-GU (1,165), SCP-JJK (1,500 entities + 100 techniques),
-  SCP-RELIC (100), SCP-JP (100), SCP-PC (500), MTF (150), GATES (100),
+  SCP-RELIC (100), SCP-JP (100), SCP-PC (500), MTF (200), GATES (100),
   ANOMALY (100), GHOUL (100), SINS (100), Illuminatus (1,472),
   Beyond Keter levels, Councils and Interdimensional SCPs.
 - **Search and filtering** – instant text search, class chips and query tokens

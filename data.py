@@ -41,7 +41,7 @@ SECTIONS: tuple[Section, ...] = (
     Section("SCP", "SCP", "Main Archive", "scps.json", "scps", 3000, "CORE", "scp"),
     Section("SCP7K", "SCP-7K", "Catalog", "simple_scps.json", "scps", 4000, "CORE", "simple"),
     Section("DIM", "DIM", "Interdim. SCP", "interdimensional.json", "scps", 100, "CORE", "dimension_scp"),
-    Section("MTF", "MTF", "MTF Units", "mtf.json", "mtfs", 150, "EXTENSIONS", "mtf"),
+    Section("MTF", "MTF", "MTF Units", "mtf.json", "mtfs", 200, "EXTENSIONS", "mtf"),
     Section("DEVIL", "DEVIL", "SCP-DEVIL", "devils.json", "devils", 5300, "EXTENSIONS", "entity"),
     Section("PC", "PC", "SCP-PC", "pcs.json", "pcs", 500, "EXTENSIONS", "entity"),
     Section("ITEM", "ITEM", "SCP-ITEM", "items.json", "items", 10000, "EXTENSIONS", "entity"),
