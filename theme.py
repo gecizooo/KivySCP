@@ -75,6 +75,7 @@ CLASS_COLORS = {
     "ASIDRA": VIOLET,
     "KADRIA": RED_BRIGHT,
     "DARIA": "#f08bd0",
+    "FIKAAIDS": "#f08bd0",
     "KÖTET": GOLD,
     "TANÁCS": BLUE,
     "SZINT": VIOLET,
@@ -109,6 +110,7 @@ CLASS_RANK = {
     "ASIDRA": 4,
     "KADRIA": 5,
     "DARIA": 5,
+    "FIKAAIDS": 3,
 }
 
 # --------------------------------------------------------------------------- #
