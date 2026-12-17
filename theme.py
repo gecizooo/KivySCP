@@ -69,6 +69,12 @@ CLASS_COLORS = {
     "LUNAR": BLUE,
     "VOID": VIOLET,
     "EQUIPMENT": "#e08b4a",
+    "FIDRA": GOLD,
+    "DIDRA": CYAN,
+    "SIDRA": BLUE,
+    "ASIDRA": VIOLET,
+    "KADRIA": RED_BRIGHT,
+    "DARIA": "#f08bd0",
     "KÖTET": GOLD,
     "TANÁCS": BLUE,
     "SZINT": VIOLET,
@@ -97,6 +103,12 @@ CLASS_RANK = {
     "LUNAR": 4,
     "VOID": 4,
     "EQUIPMENT": 3,
+    "FIDRA": 1,
+    "DIDRA": 2,
+    "SIDRA": 3,
+    "ASIDRA": 4,
+    "KADRIA": 5,
+    "DARIA": 5,
 }
 
 # --------------------------------------------------------------------------- #

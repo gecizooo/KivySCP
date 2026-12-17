@@ -468,6 +468,7 @@ class ScpTerminalApp(App):
             "SCP-JJK-": "JJK",
             "SCP-RELIC-": "RELIC",
             "SCP-JP-": "JP",
+            "SCP-BEYOND-": "BEYOND",
             "SCP-DEVIL-": "DEVIL",
             "SCP-PC-": "PC",
             "SCP-ITEM-": "ITEM",
@@ -562,7 +563,7 @@ class ScpTerminalApp(App):
         path = self._html_path(self.current_entry)
         if path and path.exists():
             webbrowser.open(path.as_uri())
-            self.log(f"HTML megnyitva: {path.name}", "info")
+            self.log(f"HTML opened: {path.name}", "info")
             self.toast("HTML DOSSIER OPENED IN BROWSER", "ok")
         else:
             self.toast("HTML VERSION NOT FOUND", "warn")
@@ -587,6 +588,7 @@ class ScpTerminalApp(App):
             "SHADOW": root / "shadow" / f"{code}.html",
             "LIBRARY": root / "library" / "index.html",
             "LEVELS": root / "levels" / "index.html",
+            "BEYOND": root / "beyond" / f"{code}.html",
             "COUNCIL": root / "council" / f"{entry.raw.get('slug', code)}.html",
             "INTERDIMIDRI": root / "interdimidri" / f"{code}.html",
         }
