@@ -51,7 +51,7 @@ SECTIONS: tuple[Section, ...] = (
     Section("JJK", "JJK", "Jujutsu Kaisen", "jjk.json", "jjk", 1500, "EXTENSIONS", "jjk"),
     Section("RELIC", "RELIC", "Relics", "relics.json", "relics", 100, "EXTENSIONS", "entity"),
     Section("JP", "SCP-JP", "Japan Branch", "jp.json", "jps", 100, "EXTENSIONS", "entity"),
-    Section("BEYOND", "SCP-BEYOND", "Beyond Keter Anomalies", "beyond.json", "anomalies", 400, "EXTENSIONS", "entity"),
+    Section("BEYOND", "SCP-BEYOND", "Beyond Keter Anomalies", "beyond.json", "anomalies", 1400, "EXTENSIONS", "entity"),
     Section("FIKA", "SCP-FIKA", "SCP-FIKA (fikaAIDS / FIKAaids)", "fika.json", "items", 200, "EXTENSIONS", "entity"),
     Section("JJKTECH", "JJK-T", "Cursed Techniques", "jjk.json", "techniques", 100, "EXTENSIONS", "technique"),
     Section("GHOUL", "GHOUL", "SCP-GHOUL", "ghouls.json", "ghouls", 100, "EXTENSIONS", "entity"),
