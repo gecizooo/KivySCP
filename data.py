@@ -53,6 +53,7 @@ SECTIONS: tuple[Section, ...] = (
     Section("JP", "SCP-JP", "Japan Branch", "jp.json", "jps", 100, "EXTENSIONS", "entity"),
     Section("BEYOND", "SCP-BEYOND", "Beyond Keter Anomalies", "beyond.json", "anomalies", 1400, "EXTENSIONS", "entity"),
     Section("FIKA", "SCP-FIKA", "SCP-FIKA (fikaAIDS / FIKAaids)", "fika.json", "items", 200, "EXTENSIONS", "entity"),
+    Section("SITES", "SCP-SITES", "SCP-Sites 0–800", "sites.json", "sites", 801, "EXTENSIONS", "entity"),
     Section("JJKTECH", "JJK-T", "Cursed Techniques", "jjk.json", "techniques", 100, "EXTENSIONS", "technique"),
     Section("GHOUL", "GHOUL", "SCP-GHOUL", "ghouls.json", "ghouls", 100, "EXTENSIONS", "entity"),
     Section("SINS", "SINS", "SCP-SINS", "sins.json", "sins", 100, "EXTENSIONS", "entity"),
@@ -71,7 +72,16 @@ def archive_data_dir() -> Path:
     env = os.environ.get("SCP_ARCHIVE_DATA")
     if env:
         return Path(env).expanduser()
-    return Path(__file__).resolve().parents[1] / "scp-entitas-archivum" / "data"
+    here = Path(__file__).resolve().parent
+    candidates = (
+        here.parent / "scp-entitas-archivum" / "data",
+        here.parent.parent / "scp-entitas-archivum" / "data",
+        Path("/home/mart/scp-entitas-archivum/data"),
+    )
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return candidates[0]
 
 
 # --------------------------------------------------------------------------- #

@@ -3,7 +3,7 @@
 Overdesigned "containment terminal" Kivy desktop application for the
 `../scp-entitas-archivum` archive. The interface is deliberately dense:
 monospace labels, classification strips, corner markers, radar, barcode,
-technical grid lines, live system log — **32,248 records**, English UI.
+technical grid lines, live system log — **33,049 records**, English UI.
 
 ## Features
 
@@ -11,7 +11,8 @@ technical grid lines, live system log — **32,248 records**, English UI.
   SCP-DEVIL (5,300), SCP-ITEM (10,000), SCP-SHADOW (2,500, including 1,600
   Nightmares), SCP-GU (1,165), SCP-JJK (1,500 entities + 100 techniques),
   SCP-RELIC (100), SCP-JP (100), SCP-BEYOND (1,400 Beyond Keter anomalies),
-  SCP-FIKA (200: 100 fikaAIDS + 100 FIKAaids), SCP-PC (500), MTF (200), GATES (100),
+  SCP-FIKA (200: 100 fikaAIDS + 100 FIKAaids), SCP-SITES (801: Site-0–Site-800),
+  SCP-PC (500), MTF (200), GATES (100),
   ANOMALY (100), GHOUL (100), SINS (100), Illuminatus (1,472),
   Beyond Keter levels, Councils and Interdimensional SCPs.
 - **Search and filtering** – instant text search, class chips and query tokens
@@ -34,7 +35,7 @@ technical grid lines, live system log — **32,248 records**, English UI.
 The easiest way:
 
 ```bash
-cd /home/mart/scp-kivy
+cd /home/mart/sdc1/scp-kivy
 ./run.sh
 ```
 
@@ -50,7 +51,7 @@ python3 -m venv .venv
 ```
 
 The `KivySCP.desktop` file in the project directory can also be used as a
-desktop launcher (its `Exec` points to `/home/mart/scp-kivy/run.sh`).
+desktop launcher (its `Exec` points to `/home/mart/sdc1/scp-kivy/run.sh`).
 
 ## Data
 
@@ -59,6 +60,9 @@ By default the app reads the neighbouring archive:
 ```text
 ../scp-entitas-archivum/data/*.json
 ```
+
+The app also checks the parent directory and `/home/mart/scp-entitas-archivum/data`,
+so it keeps working if the Kivy folder is moved.
 
 Different data directory:
 

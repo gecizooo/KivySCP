@@ -470,6 +470,7 @@ class ScpTerminalApp(App):
             "SCP-JP-": "JP",
             "SCP-BEYOND-": "BEYOND",
             "SCP-FIKA-": "FIKA",
+            "SITE-": "SITES",
             "SCP-DEVIL-": "DEVIL",
             "SCP-PC-": "PC",
             "SCP-ITEM-": "ITEM",
@@ -591,6 +592,7 @@ class ScpTerminalApp(App):
             "LEVELS": root / "levels" / "index.html",
             "BEYOND": root / "beyond" / f"{code}.html",
             "FIKA": root / "fika" / f"{code}.html",
+            "SITES": root / "sites" / f"{code}.html",
             "COUNCIL": root / "council" / f"{entry.raw.get('slug', code)}.html",
             "INTERDIMIDRI": root / "interdimidri" / f"{code}.html",
         }
